@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKD Master CPNS 2026 — Jadwal, Materi 90% & Simulasi CAT AI</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar & smooth transitions */
+    body { font-family: 'Inter', sans-serif; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .spinner {
+      border: 3px solid rgba(99, 102, 241, 0.2);
+      border-top-color: #4f46e5;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    /* Hide scrollbar for horizontal pill lists */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 fade-in">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Konfirmasi</h3>
+      <p id="modal-message" class="text-sm text-slate-600 mb-6"></p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+        <button id="modal-confirm" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="flex flex-1 min-h-screen">
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-68 bg-slate-900 text-slate-200 shrink-0 sticky top-0 h-screen">
+      <div class="p-6 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-400 flex items-center justify-center text-white font-extrabold text-lg shadow-lg">
+            26
+          </div>
+          <div>
+            <h1 class="font-extrabold text-white text-base tracking-tight leading-tight">SKD Master 2026</h1>
+            <p class="text-xs text-emerald-400 font-medium">KepmenPANRB 674/2026</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto" id="desktop-nav">
+        <!-- Nav buttons rendered by JS -->
+      </nav>
+
+      <div class="p-4 m-4 rounded-xl bg-slate-800/80 border border-slate-700/60">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="text-slate-400 font-medium">Progres Jadwal</span>
+          <span id="sidebar-progress-text" class="text-emerald-400 font-bold">0%</span>
+        </div>
+        <div class="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
+          <div id="sidebar-progress-bar" class="bg-gradient-to-r from-indigo-500 to-emerald-400 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-2">Target: <span class="text-white font-semibold">TKP ≥ 190 | Lolos PG</span></p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Mobile Header -->
+      <header class="lg:hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-extrabold text-sm">26</div>
+          <div>
+            <h1 class="font-bold text-slate-900 text-sm leading-tight">SKD Master 2026</h1>
+            <p class="text-[11px] text-indigo-600 font-medium">AI Powered • Revisi 2026</p>
+          </div>
+        </div>
+        <span id="mobile-progress-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">0% Selesai</span>
+      </header>
+
+      <!-- Dynamic Page Container -->
+      <main id="app-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto pb-24 lg:pb-10">
+        <!-- Rendered dynamically by JS -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav id="mobile-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 flex justify-around items-center px-1 py-1.5 shadow-lg">
+    <!-- Rendered by JS -->
+  </nav>
+
+  <!-- Main Application Script -->
+  <script>
+    /*************************************************************************
+     * 1. KONFIGURASI & GEMINI API ENGINE (DENGAN EXPONENTIAL BACKOFF)
+     *************************************************************************/
+    const apiKey = ""; // Disediakan otomatis oleh runtime Canvas
+    const GEMINI_MODEL = "gemini-3-flash-preview";
+
+    /**
+     * Memanggil Gemini API dengan dukungan Structured JSON dan Exponential Backoff
+     */
+    async function callGeminiAPI({ prompt, systemInstruction = "", responseSchema = null }) {
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+      };
+
+      if (systemInstruction) {
+        payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+      }
+
+      if (responseSchema) {
+        payload.generationConfig = {
+          responseMimeType: "application/json",
+          responseSchema: responseSchema,
+        };
+      }
+
+      const maxRetries = 4;
+      let delay = 1000;
+
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          if (!response.ok) {
+            if (response.status === 429 || response.status >= 500) {
+              if (attempt < maxRetries) {
+                await new Promise((r) => setTimeout(r, delay));
+                delay *= 2;
+                continue;
+              }
+            }
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error("Respons AI kosong.");
+
+          return responseSchema ? JSON.parse(text) : text;
+        } catch (err) {
+          if (attempt < maxRetries) {
+            await new Promise((r) => setTimeout(r, delay));
+            delay *= 2;
+            continue;
+          }
+          throw err;
+        }
+      }
+    }
+
+    /**
+     * Schema JSON untuk generate soal SKD CPNS 2026
+     */
+    const QUESTION_SCHEMA = {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          subtes: { type: "STRING", description: "TKP, TIU, atau TWK" },
+          topik: { type: "STRING", description: "Nama topik kisi-kisi spesifik" },
+          pertanyaan: { type: "STRING", description: "Teks soal lengkap, jelas, dan berstandar HOTS CPNS 2026" },
+          opsi: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                kode: { type: "STRING", description: "A, B, C, D, atau E" },
+                teks: { type: "STRING", description: "Isi pilihan jawaban" },
+                skor: { type: "INTEGER", description: "Untuk TKP: 1 sampai 5 (semua unik 5,4,3,2,1). Untuk TIU/TWK: 5 untuk benar, 0 untuk salah" }
+              },
+              required: ["kode", "teks", "skor"]
+            }
+          },
+          trikCepat: { type: "STRING", description: "Trik cepat ala bimbel profesional (10-20 detik) untuk menemukan jawaban terbaik" },
+          pembahasan: { type: "STRING", description: "Pembahasan lengkap mengapa opsi terbaik benar dan opsi lain kurang tepat/salah" }
+        },
+        required: ["subtes", "topik", "pertanyaan", "opsi", "trikCepat", "pembahasan"]
+      }
+    };
+
+    /*************************************************************************
+     * 2. DATA MATERI ESENSIAL 90% SKD CPNS 2026 (KEPMENPANRB 674/2026)
+     *************************************************************************/
+    const ESSENTIAL_MATERIALS = {
+      TKP: [
+        {
+          id: "tkp-tik",
+          badge: "REVISI 2026",
+          title: "Adaptasi terhadap Perkembangan TIK (AI, SPBE & Siber)",
+          targetScore: "Bobot Tinggi (7–8 Soal)",
+          summary: "Mengukur keterbukaan ASN terhadap transformasi digital (SPBE), etika penggunaan AI, keamanan siber, perlindungan data pribadi, serta membantu rekan kerja beradaptasi.",
+          keywords: ["Antusias belajar sistem baru", "SPBE & efisiensi digital", "Keamanan data & siber", "Pemanfaatan AI yang etis & terverifikasi", "Membantu rekan gaptek"],
+          fastTrick: "Trik Bimbel 'T-A-B': Terima sistem baru tanpa mengeluh, Amankan data (jangan asal unggah data rahasia negara ke AI publik!), dan Bantu rekan senior beradaptasi. Opsi yang menolak/menunda teknologi pasti skor 1–2.",
+          exampleTrap: "Jebakan: Menggunakan AI publik untuk meringkas dokumen rahasia negara demi kecepatan kerja. Meskipun terlihat adaptif, ini melanggar keamanan siber! Pilih yang memanfaatkan teknologi sesuai SOP & keamanan data."
+        },
+        {
+          id: "tkp-pelayanan",
+          badge: "PRIORITAS",
+          title: "Pelayanan Publik (Prima & Taat SOP)",
+          targetScore: "7–8 Soal",
+          summary: "Mengukur kemampuan melayani masyarakat secara cepat, ramah, adil, tidak diskriminatif, memprioritaskan kelompok rentan, dan bebas gratifikasi.",
+          keywords: ["Ramah & solutif", "Taat SOP/aturan", "Prioritas disabilitas/lansia/ibu hamil", "Tolak pungli/gratifikasi", "Tuntas tanpa melempar tanggung jawab"],
+          fastTrick: "Rumus 'Klien Raja, SOP Dewa': Jika ada warga komplain atau butuh bantuan mendesak, pilih aksi nyata yang langsung memberi solusi ramah NAMUN tetap di koridor SOP. Kebaikan yang melanggar aturan = skor rendah!",
+          exampleTrap: "Jebakan: Menolong kerabat/warga memotong antrean karena kasihan. Ini melanggar keadilan layanan publik."
+        },
+        {
+          id: "tkp-jejaring",
+          badge: "INTI",
+          title: "Jejaring Kerja & Kolaborasi",
+          targetScore: "7–8 Soal",
+          summary: "Kemampuan membangun relasi kerja internal/eksternal, mengatasi ego sektoral, komunikasi asertif, dan menyelesaikan konflik tim secara musyawarah.",
+          keywords: ["Kolaborasi lintas unit", "Komunikasi terbuka", "Musyawarah mufakat", "Saling mendukung", "Berbagi informasi kerja"],
+          fastTrick: "Trik 'Anti Lone-Wolf': Coret semua opsi yang menunjukkan Anda bekerja sendiri, diam saja, bergosip, atau langsung mengadukan teman ke atasan tanpa menegur/berdiskusi baik-baik terlebih dahulu.",
+          exampleTrap: "Jebakan: Mengerjakan semua bagian teman yang lamban sendirian agar cepat selesai. Skor 5 justru mengajak diskusi, membagi ulang beban, dan membimbing."
+        },
+        {
+          id: "tkp-profesional",
+          badge: "INTI",
+          title: "Profesionalisme & Integritas Kerja",
+          targetScore: "7–8 Soal",
+          summary: "Kemampuan menuntaskan tugas sesuai target, memisahkan urusan pribadi dan dinas, disiplin, bertanggung jawab saat salah, serta proaktif meningkatkan kompetensi.",
+          keywords: ["Fokus target & deadline", "Pisahkan urusan pribadi", "Skala prioritas", "Delegasi terukur jika darurat", "Akui salah & perbaiki"],
+          fastTrick: "Trik 'Dinas > Pribadi': Saat ada benturan antara urusan pribadi ringan (hobi, acara keluarga biasa) dengan tugas dinas mendesak, pilih selesaikan tugas dinas. Jika darurat (keluarga kritis), delegasikan tugas secara rapi atas izin atasan.",
+          exampleTrap: "Jebakan: Memilih pasrah atau menunda pekerjaan tanpa konfirmasi atasan."
+        },
+        {
+          id: "tkp-sosbud",
+          badge: "INTI",
+          title: "Sosial Budaya & Perekat Bangsa",
+          targetScore: "7–8 Soal",
+          summary: "Kemampuan beradaptasi dengan budaya daerah penugasan, menghargai keberagaman suku/agama/adat, dan menjaga persatuan di lingkungan kerja.",
+          keywords: ["Toleransi aktif", "Adaptif budaya lokal", "Inklusif & setara", "Menghormati adat", "Pemersatu"],
+          fastTrick: "Trik 'Aktif > Pasif': Jangan pilih sikap sekadar 'diam/cuek/tidak ikut campur' saat melihat perbedaan budaya. Skor 5 selalu menunjukkan sikap AKTIF menghargai, mempelajari budaya lokal, dan memfasilitasi keharmonisan.",
+          exampleTrap: "Jebakan: Menolak makanan/tradisi lokal dengan cara menyinggung atau menarik diri dari pergaulan warga."
+        },
+        {
+          id: "tkp-radikal",
+          badge: "KRUSIAL",
+          title: "Anti-Radikalisme & Kesetiaan NKRI",
+          targetScore: "7–8 Soal",
+          summary: "Kesetiaan mutlak pada Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika; menolak hoaks, ujaran kebencian, intoleransi, dan paham radikal.",
+          keywords: ["Tegas menolak", "Tabayyun / cek fakta", "Moderasi beragama", "Edukasi kebangsaan", "Lapor pihak berwenang jika membahayakan"],
+          fastTrick: "Trik 'Zero Tolerance': Pada tema ini, sikap kompromi atau membiarkan bernilai sangat rendah. Pilih opsi yang TEGAS menolak, mengedukasi dengan data/nilai Pancasila, dan melaporkan jika sudah mengarah pada pelanggaran hukum/organisasi terlarang.",
+          exampleTrap: "Jebakan: Memilih 'menghormati kebebasan berpendapat' saat rekan menyebarkan paham anti-Pancasila."
+        }
+      ],
+      TIU: [
+        {
+          id: "tiu-induktif",
+          badge: "MATERI BARU 2026",
+          title: "Penalaran Induktif (Verbal)",
+          targetScore: "Pengganti Analogi Kata",
+          summary: "Menarik kesimpulan umum, pola kecenderungan, atau prediksi paling logis dari beberapa fakta/data khusus.",
+          keywords: ["Cenderung", "Sebagian besar", "Berpotensi", "Kemungkinan besar", "Benang merah fakta"],
+          fastTrick: "Trik 'Coret Kata Mutlak': Induktif bersifat probabilistik, bukan 100% pasti. Langsung coret opsi yang memakai kata 'semua', 'pasti', 'selalu', 'satu-satunya', atau keluar dari konteks teks (out of scope).",
+          exampleTrap: "Jebakan: Memilih kesimpulan yang benar secara pengetahuan umum di dunia nyata, tetapi TIDAK didukung oleh data di paragraf soal."
+        },
+        {
+          id: "tiu-matriks",
+          badge: "MATERI BARU 2026",
+          title: "Penalaran Matriks (Figural 3×3)",
+          targetScore: "Pengganti Ketidaksamaan",
+          summary: "Menentukan gambar yang tepat untuk melengkapi kotak kosong pada kisi-kisi 3×3 berdasarkan aturan baris (horizontal) atau kolom (vertikal).",
+          keywords: ["Pola Distribusi (Sudoku)", "Pola Rotasi 45°/90°", "Pola Gabungan/Eliminasi (XOR)", "Penjumlahan Elemen"],
+          fastTrick: "Metode 'P-C-E' (Pecah - Cek - Eliminasi): Jangan lihat gambar secara utuh! Pecah jadi 1 elemen kecil (misal arah panah saja atau warna saja). Begitu ketemu 1 kepastian, langsung coret opsi lain!",
+          exampleTrap: "Jebakan: Terlalu lama menganalisis 3 elemen sekaligus sehingga kehabisan waktu."
+        },
+        {
+          id: "tiu-kuantitatif",
+          badge: "REVISI 2026",
+          title: "Perbandingan Kuantitatif (2–3 Data)",
+          targetScore: "Revisi Skala 2–3 Variabel",
+          summary: "Membandingkan hubungan nilai antara variabel X, Y, dan Z (atau P, Q, R) dari data aljabar, pecahan, persen, atau persamaan.",
+          keywords: ["Substitusi angka mudah", "Cek bilangan negatif/pecahan", "Sederhanakan ruas", "Urutkan X, Y, Z"],
+          fastTrick: "Trik 'Uji Angka & Eliminasi Persamaan': Jika ada 3 variabel (X, Y, Z), jangan hitung tuntas jika cukup membandingkan rasionya. Hati-hati jika ada kuadrat (x² = 9 → x bisa +3 atau -3, sehingga hubungan tak dapat ditentukan!).",
+          exampleTrap: "Jebakan: Mengasumsikan variabel selalu bilangan bulat positif padahal syarat di soal tidak menyebutkan x > 0."
+        },
+        {
+          id: "tiu-silogisme",
+          badge: "WAJIB KUASAI",
+          title: "Silogisme & Penalaran Analitis",
+          targetScore: "Verbal Inti",
+          summary: "Silogisme: penarikan kesimpulan deduktif (Modus Ponens, Tollens, Silogisme Hipotetis). Analitis: urutan posisi duduk, jadwal, atau peringkat.",
+          keywords: ["Jika P → Q", "Kontraposisi (~Q → ~P)", "Semua + Sebagian = Sebagian", "Visualisasi garis/tabel"],
+          fastTrick: "Trik 'Coret Sama + Gambar Cepat': Di Silogisme, jika ada 'Semua A adalah B' dan 'Sebagian B adalah C', kesimpulannya pasti diawali 'Sebagian/Ada'. Di Analitis, langsung tulis inisial huruf di kertas buram (A > B > C) jangan dibayangkan di kepala!",
+          exampleTrap: "Jebakan: Menyimpulkan 'Jika P → Q' dan '~P', lalu menjawab '~Q' (Salah! Yang benar tidak dapat disimpulkan)."
+        },
+        {
+          id: "tiu-numerik",
+          badge: "WAJIB KUASAI",
+          title: "Berhitung Cepat, Deret & Soal Cerita",
+          targetScore: "Numerik Inti",
+          summary: "Pecahan istimewa, aljabar cepat, pola deret 1–2 larik, perbandingan senilai/berbalik nilai, JKW (Jarak-Kecepatan-Waktu), dan untung-rugi.",
+          keywords: ["Pecahan istimewa (1/8=12.5%, 1/6=16.67%)", "a²-b² = (a+b)(a-b)", "Angka satuan (ekor)", "Rumus O1×W1 = O2×W2"],
+          fastTrick: "Trik 'Cek Ekor & Pembulatan': Untuk perkalian/penjumlahan besar, cukup hitung digit terakhirnya (ekor) dan taksir kisaran angkanya untuk langsung menembak opsi benar dalam 5 detik!",
+          exampleTrap: "Jebakan: Tertukar antara perbandingan senilai (kali silang) dan berbalik nilai (kali lurus, contoh: jumlah pekerja vs waktu selesai)."
+        }
+      ],
+      TWK: [
+        {
+          id: "twk-konsensus",
+          badge: "REVISI ISTILAH 2026",
+          title: "Empat Konsensus Kebangsaan",
+          targetScore: "Pancasila, UUD 45, NKRI, Bhinneka",
+          summary: "Sebelumnya bernama 'Pilar Negara'. Menekankan analisis studi kasus penerapan nilai Pancasila, pasal kunci UUD 1945, kedaulatan NKRI, dan Bhinneka Tunggal Ika.",
+          keywords: ["Sila 1–5 dalam kasus nyata", "Pasal 27–34 UUD 1945", "Wewenang MPR/DPR/MK/MA", "Otonomi Daerah"],
+          fastTrick: "Trik 'Bedakan Sila 2 vs Sila 5': Sila 2 = kemanusiaan, empati personal, HAM, anti-bullying/diskriminasi. Sila 5 = keadilan sosial, hak/kewajiban kolektif, tidak boros, fasilitas umum, pemerataan ekonomi.",
+          exampleTrap: "Jebakan: Mengira semua bantuan sosial adalah Sila 5, padahal menolong korban bencana karena rasa iba kemanusiaan masuk Sila 2."
+        },
+        {
+          id: "twk-bahasa",
+          badge: "REVISI CAKUPAN 2026",
+          title: "Bahasa Indonesia (Evaluasi & Refleksi Teks)",
+          targetScore: "HOTS Literasi & EYD V",
+          summary: "Menekankan keterampilan memahami, mengevaluasi, dan merefleksi teks formal/administrasi, kalimat efektif, ide pokok, dan kaidah EYD V.",
+          keywords: ["Ide pokok (awal/akhir paragraf)", "Kalimat efektif (S-P jelas, hemat kata)", "Kata baku (apotek, praktik, risiko, sistem)", "Penulisan judul & tanda baca"],
+          fastTrick: "Trik 'Baca Pertanyaan Dulu + Cari S-P': Jangan baca teks panjang dari awal! Baca pertanyaannya dulu. Untuk soal kalimat efektif, cek apakah subjek didahului kata depan ('Bagi peserta diharapkan...' = SALAH karena tak ada subjek!).",
+          exampleTrap: "Jebakan: Kata tidak baku yang sering dipakai sehari-hari seperti 'analisa' (baku: analisis), 'praktek' (baku: praktik), 'resiko' (baku: risiko)."
+        },
+        {
+          id: "twk-integritas",
+          badge: "HOTS KASUS",
+          title: "Integritas & Anti-Korupsi",
+          targetScore: "9 Nilai KPK & Etika ASN",
+          summary: "Konsistensi antara pikiran, ucapan, dan perbuatan; penolakan gratifikasi, konflik kepentingan, serta 9 nilai integritas KPK.",
+          keywords: ["JuPeManDiTangKerSeBeAd", "Tolak gratifikasi", "Lapor LHKPN", "Transparansi", "Konsistensi"],
+          fastTrick: "Jembatan Keledai 9 Nilai Integritas: 'Ju-Pe-Man-Di-Tang-Ker-Se-Be-Ad' (Jujur, Peduli, Mandiri, Disiplin, Tanggung jawab, Kerja keras, Sederhana, Berani, Adil). Di soal kasus, cari tindakan paling jujur meski merugikan diri sendiri.",
+          exampleTrap: "Jebakan: Menerima hadiah kecil dari vendor setelah proyek selesai (tetap termasuk gratifikasi yang dilarang!)."
+        },
+        {
+          id: "twk-nasionalisme",
+          badge: "HOTS KASUS",
+          title: "Nasionalisme & Bela Negara",
+          targetScore: "Ancaman Militer & Non-Militer",
+          summary: "Nasionalisme = cinta tanah air & kepentingan bangsa di atas golongan. Bela Negara = kesiapan menghadapi ancaman fisik maupun non-militer (siber, hoaks, ideologi, ekonomi).",
+          keywords: ["Cinta produk dalam negeri", "Rela berkorban", "Ancaman siber & disinformasi", "Profesi sebagai wujud bela negara"],
+          fastTrick: "Trik 'Bedakan Nasionalisme vs Bela Negara': Nasionalisme fokus pada RASA CINTA, kebanggaan budaya, dan persatuan. Bela Negara fokus pada AKSI MELINDUNGI negara dari ancaman (termasuk menjaga data negara dari serangan siber atau melawan hoaks).",
+          exampleTrap: "Jebakan: Mengira Bela Negara hanya wajib militer/angkat senjata."
+        }
+      ]
+    };
+
+    /*************************************************************************
+     * 3. BANK SOAL FALLBACK BERKUALITAS (INSTANT LOAD + REVISI 2026)
+     *************************************************************************/
+    const FALLBACK_QUESTIONS = [
+      {
+        subtes: "TKP",
+        topik: "Adaptasi terhadap Perkembangan TIK",
+        pertanyaan: "Instansi Anda baru saja meluncurkan sistem persuratan berbasis SPBE dan mengizinkan pemanfaatan asisten AI internal untuk mempercepat penyusunan draf laporan. Namun, seorang rekan senior menolak menggunakannya karena khawatir salah klik, sementara rekan lain justru mengunggah data rahasia kependudukan ke situs AI publik gratis agar kerjanya lebih cepat. Sikap Anda adalah...",
+        opsi: [
+          { kode: "A", teks: "Mengingatkan rekan yang memakai AI publik tentang risiko kebocoran data agar beralih ke sistem resmi, sekaligus menawarkan pendampingan bertahap kepada rekan senior agar nyaman memakai SPBE.", skor: 5 },
+          { kode: "B", teks: "Melaporkan rekan yang mengunggah data ke atasan agar diberi sanksi tegas, lalu meminta bagian IT melatih rekan senior secara khusus.", skor: 4 },
+          { kode: "C", teks: "Fokus menyelesaikan pekerjaan sendiri menggunakan sistem SPBE dan AI internal sesuai SOP agar menjadi contoh baik bagi keduanya.", skor: 3 },
+          { kode: "D", teks: "Membantu rekan senior mengerjakan surat-suratnya secara manual agar target tim tetap tercapai tanpa perlu berdebat soal AI.", skor: 2 },
+          { kode: "E", teks: "Membiarkan cara kerja masing-masing selama laporan selesai tepat waktu karena setiap pegawai punya gaya adaptasi berbeda.", skor: 1 }
+        ],
+        trikCepat: "Gunakan rumus T-A-B (Terima, Amankan data, Bantu rekan). Hanya opsi A yang menyelesaikan KEDUA masalah secara proaktif, kolaboratif, dan taat keamanan siber!",
+        pembahasan: "Opsi A (Skor 5) menunjukkan penguasaan utuh aspek Adaptasi TIK 2026: menjaga keamanan data/siber dari penggunaan AI publik yang melanggar SOP sekaligus aktif membantu rekan senior beradaptasi dengan SPBE. Opsi B (Skor 4) baik dalam kepatuhan namun kurang kolaboratif secara interpersonal. Opsi C (Skor 3) pasif. Opsi D & E (Skor 2 & 1) menghambat transformasi digital dan membiarkan pelanggaran keamanan data."
+      },
+      {
+        subtes: "TKP",
+        topik: "Pelayanan Publik",
+        pertanyaan: "Saat loket pelayanan administrasi akan tutup 10 menit lagi, datang seorang warga lansia dari desa terpencil yang berkasnya kurang satu lembar fotokopi KTP. Ia tampak kelelahan dan memohon agar tetap dibantu hari ini karena ongkos transportasi sangat mahal jika harus kembali besok. Sementara itu, mesin fotokopi kantor hanya untuk keperluan dinas. Tindakan Anda adalah...",
+        opsi: [
+          { kode: "A", teks: "Menjelaskan dengan sopan bahwa berkas belum lengkap sehingga ia harus melengkapinya terlebih dahulu di tempat fotokopi luar dan kembali besok pagi.", skor: 3 },
+          { kode: "B", teks: "Meminta izin atasan/menggunakan fasilitas bantuan layanan kelompok rentan untuk membantu memindai KTP warga tersebut agar berkasnya tetap bisa diproses sesuai SOP hari itu juga.", skor: 5 },
+          { kode: "C", teks: "Langsung memproses berkasnya tanpa melampirkan fotokopi KTP karena merasa kasihan dengan kondisinya yang sudah lansia.", skor: 1 },
+          { kode: "D", teks: "Mempersilakan warga tersebut duduk beristirahat, lalu menyuruhnya meminta tolong warga lain yang lewat untuk memfotokopikan KTP-nya di luar.", skor: 4 },
+          { kode: "E", teks: "Menutup loket tepat waktu sesuai jam kerja agar tidak menyalahi aturan jam operasional kantor.", skor: 2 }
+        ],
+        trikCepat: "Ingat: 'Klien Raja, SOP Dewa + Prioritas Kelompok Rentan'. Coret C (langgar SOP) dan E (kaku). Opsi B memberi solusi tuntas, ramah lansia, dan tetap taat prosedur!",
+        pembahasan: "Opsi B (Skor 5) memadukan empati terhadap kelompok rentan (lansia), kecepatan pelayanan, dan kepatuhan pada SOP melalui izin resmi/fasilitas layanan inklusif. Opsi D (Skor 4) solutif tapi kurang inisiatif langsung. Opsi A (Skor 3) prosedural namun kurang empati. Opsi C (Skor 1) melanggar SOP administrasi."
+      },
+      {
+        subtes: "TIU",
+        topik: "Penalaran Induktif",
+        pertanyaan: "Data evaluasi 3 tahun terakhir menunjukkan bahwa di Kecamatan X, setiap kali pelatihan literasi digital rutin diberikan kepada pelaku UMKM, omzet penjualan daring meningkat rata-rata 35%. Hal serupa terjadi di Kecamatan Y (naik 40%) dan Kecamatan Z (naik 30%). Tahun ini, Pemerintah Kabupaten berencana mengadakan pelatihan literasi digital rutin bagi pelaku UMKM di Kecamatan W. Simpulan induktif yang paling tepat adalah...",
+        opsi: [
+          { kode: "A", teks: "Semua pelaku UMKM di Kecamatan W dipastikan akan mengalami kenaikan omzet minimal 30% tahun ini.", skor: 0 },
+          { kode: "B", teks: "Pelatihan literasi digital rutin berpotensi meningkatkan omzet penjualan daring pelaku UMKM di Kecamatan W.", skor: 5 },
+          { kode: "C", teks: "Satu-satunya faktor yang menentukan keberhasilan UMKM adalah pelatihan literasi digital.", skor: 0 },
+          { kode: "D", teks: "Pelaku UMKM di Kecamatan Y memiliki kualitas produk yang jauh lebih unggul dibanding Kecamatan Z.", skor: 0 },
+          { kode: "E", teks: "Pemerintah Kabupaten tidak perlu lagi memberikan bantuan modal usaha kepada UMKM di Kecamatan W.", skor: 0 }
+        ],
+        trikCepat: "Coret kata mutlak! Opsi A ('semua, dipastikan') dan C ('satu-satunya') langsung gugur. Opsi D & E keluar konteks (out of scope). Sisa B ('berpotensi') dalam 10 detik!",
+        pembahasan: "Penalaran induktif menarik kesimpulan probabilistik dari pola data khusus (Kecamatan X, Y, Z). Karena ketiganya menunjukkan tren kenaikan omzet setelah pelatihan rutin, simpulan paling logis dan tepat adalah bahwa pelatihan serupa 'berpotensi' meningkatkan omzet di Kecamatan W (Opsi B)."
+      },
+      {
+        subtes: "TIU",
+        topik: "Penalaran Matriks",
+        pertanyaan: "Perhatikan pola matriks 3×3 berikut (setiap kotak berisi Bentuk, Warna, dan Arah Panah):\n• Baris 1: [Segitiga Putih ↑] | [Lingkaran Hitam →] | [Persegi Arsir ↓]\n• Baris 2: [Lingkaran Arsir →] | [Persegi Putih ↓] | [Segitiga Hitam ←]\n• Baris 3: [Persegi Hitam ↓] | [Segitiga Arsir ←] | [ ? ]\nElemen yang tepat untuk mengisi kotak [ ? ] adalah...",
+        opsi: [
+          { kode: "A", teks: "Lingkaran Putih ↓", skor: 0 },
+          { kode: "B", teks: "Lingkaran Hitam ↑", skor: 0 },
+          { kode: "C", teks: "Lingkaran Putih ↑", skor: 5 },
+          { kode: "D", teks: "Persegi Putih ↑", skor: 0 },
+          { kode: "E", teks: "Segitiga Putih →", skor: 0 }
+        ],
+        trikCepat: "Metode P-C-E! Cek 1 elemen per baris: (1) Bentuk belum ada di Baris 3 = Lingkaran (coret D, E). (2) Warna belum ada = Putih (coret B). (3) Panah berputar +90° searah jarum jam: ↓ → ← → ↑. Jawab: C!",
+        pembahasan: "Setiap baris menggunakan Pola Distribusi (Sudoku) untuk Bentuk (Segitiga, Lingkaran, Persegi) dan Warna (Putih, Hitam, Arsir), serta Pola Rotasi 90° searah jarum jam untuk panah. Maka kotak kosong Baris 3 Kolom 3 adalah Lingkaran Putih dengan panah ke Atas (↑)."
+      },
+      {
+        subtes: "TIU",
+        topik: "Perbandingan Kuantitatif (2-3 Data)",
+        pertanyaan: "Diketahui X = 37,5% dari 64, Y = 5/6 dari 30, dan Z = √529. Hubungan urutan nilai yang paling tepat antara X, Y, dan Z adalah...",
+        opsi: [
+          { kode: "A", teks: "X < Y < Z", skor: 0 },
+          { kode: "B", teks: "Z < X < Y", skor: 5 },
+          { kode: "C", teks: "Y < X < Z", skor: 0 },
+          { kode: "D", teks: "Z < Y < X", skor: 0 },
+          { kode: "E", teks: "X = Y > Z", skor: 0 }
+        ],
+        trikCepat: "Pakai pecahan istimewa! 37,5% = 3/8 → X = (3/8)×64 = 24. Y = (5/6)×30 = 25. Z = √529 = 23 (ekor 9 dan di atas 20²=400 → 23). Urutan: 23 < 24 < 25 → Z < X < Y (B)!",
+        pembahasan: "Menghafal pecahan istimewa (37,5% = 3/8) memangkas waktu hitung drastis: X = 3/8 × 64 = 24; Y = 5/6 × 30 = 25; Z = √529 = 23. Jadi urutan dari terkecil ke terbesar adalah Z (23) < X (24) < Y (25)."
+      },
+      {
+        subtes: "TWK",
+        topik: "Empat Konsensus Kebangsaan",
+        pertanyaan: "Pemerintah daerah membangun jembatan penghubung dan jaringan internet gratis di wilayah kepulauan terluar agar anak-anak di daerah tersebut memiliki akses pendidikan yang setara dengan wilayah perkotaan. Kebijakan ini merupakan implementasi paling tepat dari nilai Pancasila khususnya...",
+        opsi: [
+          { kode: "A", teks: "Sila ke-2 karena menunjukkan rasa iba terhadap warga kepulauan", skor: 0 },
+          { kode: "B", teks: "Sila ke-3 karena menyatukan pulau-pulau secara geografis saja", skor: 0 },
+          { kode: "C", teks: "Sila ke-5 karena mewujudkan pemerataan pembangunan dan keadilan akses fasilitas publik", skor: 5 },
+          { kode: "D", teks: "Sila ke-4 karena diputuskan melalui rapat musyawarah pemerintah daerah", skor: 0 },
+          { kode: "E", teks: "Sila ke-1 karena mensyukuri kekayaan wilayah kepulauan Indonesia", skor: 0 }
+        ],
+        trikCepat: "Kata kunci 'pemerataan pembangunan', 'akses setara', dan 'fasilitas publik' adalah ciri mutlak Sila ke-5 (Keadilan Sosial). Langsung tembak C!",
+        pembahasan: "Pemerataan infrastruktur dan kesetaraan akses pendidikan/fasilitas publik merupakan wujud nyata Sila ke-5 Pancasila (Keadilan Sosial bagi Seluruh Rakyat Indonesia), berbeda dengan Sila ke-2 yang fokus pada harkat martabat manusia secara personal."
+      },
+      {
+        subtes: "TWK",
+        topik: "Bahasa Indonesia",
+        pertanyaan: "Cermati kalimat berikut: 'Bagi seluruh peserta seleksi CPNS 2026 yang akan mengikuti ujian CAT diharapkan hadir 60 menit sebelum jadwal dimulai.' Perbaikan agar kalimat tersebut menjadi kalimat efektif sesuai kaidah Bahasa Indonesia yang tepat adalah...",
+        opsi: [
+          { kode: "A", teks: "Menghilangkan kata 'seluruh' agar tidak boros kata", skor: 0 },
+          { kode: "B", teks: "Menghilangkan kata depan 'Bagi' di awal kalimat agar subjek kalimat menjadi jelas", skor: 5 },
+          { kode: "C", teks: "Mengganti kata 'diharapkan' menjadi 'mengharapkan'", skor: 0 },
+          { kode: "D", teks: "Menambahkan tanda koma setelah kata 'CPNS 2026'", skor: 0 },
+          { kode: "E", teks: "Mengganti kata '60 menit' menjadi 'satu jam penuh'", skor: 0 }
+        ],
+        trikCepat: "Trik Bimbel S-P: Subjek HARAM diawali kata depan (Bagi, Untuk, Kepada, Di, Dalam). Hapus kata 'Bagi' → Subjek langsung muncul! Jawab: B.",
+        pembahasan: "Penggunaan preposisi 'Bagi' di awal kalimat mengubah calon subjek ('seluruh peserta seleksi CPNS 2026...') menjadi keterangan, sehingga kalimat kehilangan subjek. Menghapus 'Bagi' membuat struktur S-P menjadi utuh dan efektif."
+      }
+    ];
+
+    /*************************************************************************
+     * 4. GENERATOR JADWAL HARIAN LENGKAP (15 DES 2026 – 15 FEB 2027 = 63 HARI)
+     *************************************************************************/
+    function buildFullSchedule() {
+      const startDate = new Date(2026, 11, 15); // 15 Desember 2026 (Selasa)
+      const totalDays = 63; // 15 Des 2026 s/d 15 Feb 2027 (9 Minggu)
+
+      // Pola kurikulum 4 Fase yang realistis, anti-burnout, prioritas TKP + Revisi TIU 2026
+      const weeklyTemplates = [
+        // Minggu 1 (Hari 1-7): Fase 1 - Pondasi & Materi Revisi 2026
+        [
+          { subtes: "TKP", topic: "Adaptasi Perkembangan TIK (AI, SPBE & Siber)", materialTarget: "Kuasai konsep SPBE, keamanan data, etika AI & trik T-A-B", simTarget: "Latihan 15 soal TKP Adaptasi TIK (AI Generator)", evalTarget: "Catat di Error Log mengapa opsi poin 4 kalah dari poin 5", duration: "60 mnt", quickTopic: "Adaptasi terhadap Perkembangan TIK" },
+          { subtes: "TIU", topic: "Penalaran Induktif (Materi Baru 2026)", materialTarget: "Pahami bedanya deduktif vs induktif & trik coret kata mutlak", simTarget: "Kerjakan 15 soal Penalaran Induktif (target benar ≥ 12)", evalTarget: "Analisis kesalahan out-of-scope & kesimpulan terlalu ekstrem", duration: "75 mnt", quickTopic: "Penalaran Induktif" },
+          { subtes: "TKP", topic: "Pelayanan Publik (Prima & Taat SOP)", materialTarget: "Kuasai prinsip UU 25/2009, kelompok rentan & rumus SOP Dewa", simTarget: "Latihan 20 soal TKP Pelayanan Publik (maks 50 dtk/soal)", evalTarget: "Evaluasi semua soal yang mendapat skor ≤ 3", duration: "60 mnt", quickTopic: "Pelayanan Publik" },
+          { subtes: "TIU", topic: "Penalaran Matriks 3×3 (Materi Baru 2026)", materialTarget: "Kuasai Metode P-C-E: Distribusi Sudoku, Rotasi & Eliminasi XOR", simTarget: "Drilling 15 soal Penalaran Matriks Figural", evalTarget: "Catat pola matriks yang paling lama Anda deteksi", duration: "75 mnt", quickTopic: "Penalaran Matriks" },
+          { subtes: "TWK", topic: "Bahasa Indonesia (Revisi Evaluasi Teks & EYD V)", materialTarget: "Kuasai kalimat efektif (anti-preposisi di S), ide pokok & kata baku", simTarget: "Latihan 15 soal TWK Bahasa Indonesia + 10 soal TKP", evalTarget: "Rangkum 15 kata baku yang masih sering tertukar", duration: "60 mnt", quickTopic: "Bahasa Indonesia" },
+          { subtes: "SIMULASI", topic: "Tryout Diagnostik Awal (Baseline Skor)", materialTarget: "Pemanasan rumus cepat 10 menit sebelum mulai", simTarget: "Simulasi CAT Campuran SKD (Mode Timer Ketat)", evalTarget: "Hitung skor awal TWK, TIU, TKP untuk patokan kenaikan", duration: "90 mnt", quickTopic: "Simulasi Campuran" },
+          { subtes: "EVALUASI", topic: "Evaluasi Total Minggu 1 & Error Log", materialTarget: "Review ulang 3 materi revisi 2026 (TIK, Induktif, Matriks)", simTarget: "Kerjakan ulang 10 soal yang salah di Tryout Sabtu", evalTarget: "Update Error Log & tentukan 1 topik terlemah untuk Minggu 2", duration: "60 mnt", quickTopic: "Adaptasi terhadap Perkembangan TIK" }
+        ],
+        // Minggu 2 (Hari 8-14): Fase 1 - Lanjutan Pondasi & Revisi Kuantitatif
+        [
+          { subtes: "TKP", topic: "Jejaring Kerja & Anti Lone-Wolf", materialTarget: "Pelajari strategi kolaborasi lintas unit & mediasi konflik", simTarget: "Latihan 20 soal TKP Jejaring Kerja (AI Generator)", evalTarget: "Bandingkan opsi pasif vs kolaboratif aktif (poin 4 vs 5)", duration: "60 mnt", quickTopic: "Jejaring Kerja" },
+          { subtes: "TIU", topic: "Perbandingan Kuantitatif 2–3 Data (Revisi 2026)", materialTarget: "Kuasai pecahan istimewa, uji angka negatif & perbandingan X, Y, Z", simTarget: "Latihan 15 soal Perbandingan Kuantitatif 3 variabel", evalTarget: "Cek jebakan akar kuadrat dan variabel tak terdefinisi", duration: "75 mnt", quickTopic: "Perbandingan Kuantitatif (2-3 Data)" },
+          { subtes: "TKP", topic: "Profesionalisme & Skala Prioritas", materialTarget: "Pahami batasan urusan dinas vs pribadi & delegasi terukur", simTarget: "Latihan 20 soal TKP Profesionalisme", evalTarget: "Catat kata kunci tindakan proaktif di Error Log", duration: "60 mnt", quickTopic: "Profesionalisme" },
+          { subtes: "TIU", topic: "Silogisme & Penalaran Analitis", materialTarget: "Kuasai Modus Ponens, Tollens, Kontraposisi & sketsa posisi duduk", simTarget: "Latihan 15 soal Silogisme + Analitis (maks 1 mnt/soal)", evalTarget: "Review logika ekuivalensi yang masih sering keliru", duration: "75 mnt", quickTopic: "Silogisme & Penalaran Analitis" },
+          { subtes: "TWK", topic: "Empat Konsensus Kebangsaan (Revisi 2026)", materialTarget: "Bedah beda Sila 2 vs Sila 5 + Pasal kunci UUD 1945 (27–34)", simTarget: "Latihan 15 soal studi kasus Empat Konsensus + 10 TKP", evalTarget: "Buat mindmap singkat wewenang lembaga negara", duration: "60 mnt", quickTopic: "Empat Konsensus Kebangsaan" },
+          { subtes: "SIMULASI", topic: "Tryout CAT Evaluasi Fase 1", materialTarget: "Baca ulang catatan Error Log Minggu 1", simTarget: "Simulasi CAT SKD Campuran (Target TKP naik +15 poin)", evalTarget: "Bandingkan hasil dengan Tryout Diagnostik Minggu 1", duration: "100 mnt", quickTopic: "Simulasi Campuran" },
+          { subtes: "EVALUASI", topic: "Bedah Tuntas Fase 1 & Istirahat Aktif", materialTarget: "Review materi esensial 90% yang belum hijau", simTarget: "Kerjakan ulang 10 soal tersulit Minggu 2", evalTarget: "Pastikan seluruh materi revisi 2026 sudah dipahami konsepnya", duration: "60 mnt", quickTopic: "Penalaran Induktif" }
+        ]
+      ];
+
+      // Template Fase 2 (Minggu 3-5): Drilling Poin 4 vs 5 & Kecepatan Numerik
+      const fase2Cycle = [
+        { subtes: "TKP", topic: "Drilling TKP: Sosial Budaya & Anti-Radikalisme", materialTarget: "Trik Toleransi Aktif & Zero Tolerance terhadap radikalisme", simTarget: "25 soal TKP campuran Sosbud & Anti-Radikalisme", evalTarget: "Target minimal 20 soal bernilai 5 (Error Log wajib diisi)", duration: "60 mnt", quickTopic: "Anti-Radikalisme" },
+        { subtes: "TIU", topic: "Drilling Numerik: Berhitung Cepat & Deret", materialTarget: "Trik cek digit ekor, aljabar a²-b² & deret 2 larik", simTarget: "20 soal Berhitung Cepat & Deret dalam 15 menit", evalTarget: "Catat jenis deret bertingkat yang memakan waktu lama", duration: "75 mnt", quickTopic: "Berhitung Cepat, Deret & Soal Cerita" },
+        { subtes: "TKP", topic: "Drilling Poin 4 vs 5: Adaptasi TIK & Pelayanan", materialTarget: "Fokus membedakan 'solusi tuntas + proaktif' vs 'sekadar baik'", simTarget: "25 soal TKP HOTS panjang (latihan skimming kalimat akhir)", evalTarget: "Analisis mengapa Anda masih tergoda memilih opsi poin 4", duration: "60 mnt", quickTopic: "Adaptasi terhadap Perkembangan TIK" },
+        { subtes: "TIU", topic: "Drilling Revisi: Induktif + Matriks + Kuantitatif 3 Data", materialTarget: "Gabungkan kecepatan 3 materi revisi TIU 2026", simTarget: "20 soal gabungan 3 materi revisi (timer 20 menit)", evalTarget: "Target akurasi minimal 80% di materi revisi", duration: "75 mnt", quickTopic: "Penalaran Matriks" },
+        { subtes: "TWK", topic: "Studi Kasus Integritas, Nasionalisme & Bela Negara", materialTarget: "Hafal 9 nilai integritas KPK & ancaman non-militer (siber)", simTarget: "20 soal TWK HOTS + 10 soal TKP Profesionalisme", evalTarget: "Pastikan tidak tertukar antara Nasionalisme vs Bela Negara", duration: "60 mnt", quickTopic: "Integritas & Anti-Korupsi" },
+        { subtes: "SIMULASI", topic: "Tryout CAT Intensif Fase 2", materialTarget: "Terapkan manajemen waktu: TWK 20m → TIU 35m → TKP 45m", simTarget: "Simulasi CAT Penuh / Paket Fokus TKP & TIU", evalTarget: "Target Fase 2: TKP ≥ 180, TIU ≥ 100, TWK ≥ 85", duration: "100 mnt", quickTopic: "Simulasi Campuran" },
+        { subtes: "EVALUASI", topic: "Bedah Kesalahan & Upgrade Strategi", materialTarget: "Review semua catatan Error Log minggu ini", simTarget: "Drilling 10 soal pada subtes dengan nilai terendah", evalTarget: "Tulis 3 perbaikan konkret untuk minggu depan", duration: "75 mnt", quickTopic: "Perbandingan Kuantitatif (2-3 Data)" }
+      ];
+
+      // Template Fase 3 (Minggu 6-7): Kecepatan CAT & Simulasi Intensif
+      const fase3Cycle = [
+        { subtes: "TKP", topic: "Speed Test TKP 6 Tema Lengkap", materialTarget: "Skimming super cepat: baca kalimat terakhir → eliminasi ekstrem", simTarget: "30 soal TKP dalam 25 menit (target rata-rata skor ≥ 4.3)", evalTarget: "Tandai soal yang memakan waktu > 50 detik", duration: "60 mnt", quickTopic: "Pelayanan Publik" },
+        { subtes: "TIU", topic: "Speed Test TIU Full Mix (Verbal, Numerik, Figural)", materialTarget: "Strategi skip-and-return untuk soal cerita panjang", simTarget: "25 soal TIU campuran dalam 25 menit", evalTarget: "Pastikan soal mudah (deret, induktif) akurasi 100%", duration: "75 mnt", quickTopic: "Penalaran Induktif" },
+        { subtes: "SIMULASI", topic: "Mid-Week Mini Tryout CAT (Anti-Lengah)", materialTarget: "Simulasi kondisi ujian nyata tanpa distraksi HP", simTarget: "Simulasi CAT SKD AI (Target Lolos PG di semua subtes)", evalTarget: "Analisis grafik perkembangan skor dengan Gemini AI", duration: "75 mnt", quickTopic: "Simulasi Campuran" },
+        { subtes: "TWK", topic: "Drilling TWK Penalaran Tinggi (Bahasa & Konsensus)", materialTarget: "Evaluasi teks panjang & analisis kasus pasal UUD 1945", simTarget: "25 soal TWK HOTS dalam 20 menit", evalTarget: "Review kesalahan jebakan bahasa/konteks", duration: "60 mnt", quickTopic: "Empat Konsensus Kebangsaan" },
+        { subtes: "TKP", topic: "Pemantapan TKP Skor 190+ (Fokus Tema Terlemah)", materialTarget: "Baca ulang seluruh rangkuman trik 6 tema TKP", simTarget: "25 soal TKP fokus tema terlemah Anda via AI", evalTarget: "Verifikasi tidak ada lagi jawaban bernilai 1 atau 2", duration: "60 mnt", quickTopic: "Jejaring Kerja" },
+        { subtes: "SIMULASI", topic: "Grand Tryout CAT Akhir Pekan", materialTarget: "Simulasi persis hari-H (pakaian rapi, duduk tegak, timer)", simTarget: "Simulasi CAT Penuh (Target TKP ≥ 190, Total ≥ 400)", evalTarget: "Evaluasi ketahanan fokus selama durasi ujian", duration: "100 mnt", quickTopic: "Simulasi Campuran" },
+        { subtes: "EVALUASI", topic: "Audit Error Log & Pemulihan Mental", materialTarget: "Baca catatan pola jebakan yang paling sering muncul", simTarget: "Kerjakan ulang soal salah tanpa melihat kunci", evalTarget: "Jaga pola tidur & kurangi beban belajar malam", duration: "60 mnt", quickTopic: "Anti-Radikalisme" }
+      ];
+
+      // Template Fase 4 (Minggu 8-9): Tapering, Review & Persiapan Hari-H
+      const fase4Cycle = [
+        { subtes: "TKP", topic: "Tapering TKP: Refresh Mindset ASN Ideal", materialTarget: "Baca ulang 6 kata kunci utama & Trik Poin 5", simTarget: "15 soal TKP santai (jaga insting tetap tajam)", evalTarget: "Pastikan mental tenang saat membaca narasi panjang", duration: "45 mnt", quickTopic: "Adaptasi terhadap Perkembangan TIK" },
+        { subtes: "TIU", topic: "Tapering TIU: Review Rumus Cepat & Pola Matriks", materialTarget: "Hafalkan ulang pecahan istimewa, JKW, silogisme & P-C-E", simTarget: "15 soal TIU campuran fokus akurasi (bukan kebut)", evalTarget: "Jangan tambah rumus baru, mantapkan yang sudah dikuasai", duration: "45 mnt", quickTopic: "Penalaran Matriks" },
+        { subtes: "TWK", topic: "Tapering TWK: Konsensus, Integritas & EYD V", materialTarget: "Review cepat 9 nilai KPK, Sila 1–5 & kata baku populer", simTarget: "15 soal TWK cepat untuk pemanasan literasi", evalTarget: "Tutup celah keraguan pada soal penalaran teks", duration: "45 mnt", quickTopic: "Bahasa Indonesia" },
+        { subtes: "SIMULASI", topic: "Final Dress Rehearsal CAT", materialTarget: "Uji coba ritme pengerjaan final (TWK → TIU → TKP)", simTarget: "1x Simulasi CAT Final dengan Gemini AI", evalTarget: "Rayakan progres sejak 15 Desember, bangun percaya diri", duration: "75 mnt", quickTopic: "Simulasi Campuran" },
+        { subtes: "EVALUASI", topic: "Review Total Error Log (No Heavy Drilling)", materialTarget: "Baca seluruh Error Log pribadi dari Hari 1", simTarget: "5 soal pemanasan ringan TKP", evalTarget: "Siapkan kartu ujian, KTP asli, dan cek lokasi tes BKN", duration: "30 mnt", quickTopic: "Pelayanan Publik" },
+        { subtes: "EVALUASI", topic: "Rest Day & Kesiapan Fisik/Dokumen", materialTarget: "Stop belajar berat! Istirahat cukup & jaga kesehatan", simTarget: "Cek ulang kelengkapan berkas & pakaian hitam putih", evalTarget: "Tidur awal minimal 7–8 jam sebelum ujian", duration: "20 mnt", quickTopic: "Simulasi Campuran" },
+        { subtes: "EVALUASI", topic: "Hari-H / Minggu Ujian SKD CPNS 2026!", materialTarget: "Doa, sarapan bergizi, datang 90 menit sebelum sesi", simTarget: "Eksekusi strategi CAT BKN dengan tenang & percaya diri", evalTarget: "Semoga lulus SKD dengan skor terbaik & lanjut SKB!", duration: "Hari-H", quickTopic: "Simulasi Campuran" }
+      ];
+
+      const schedule = [];
+      const dayFormatter = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "short", year: "numeric" });
+
+      for (let i = 0; i < totalDays; i++) {
+        const currentDate = new Date(startDate);
+        currentDate.setDate(startDate.getDate() + i);
+        const weekIndex = Math.floor(i / 7); // 0 to 8
+        const dayInWeek = i % 7;
+
+        let phase, phaseName, tpl;
+        if (weekIndex < 2) {
+          phase = 1;
+          phaseName = "Fase 1: Pondasi & Materi Revisi 2026";
+          tpl = weeklyTemplates[weekIndex][dayInWeek];
+        } else if (weekIndex < 5) {
+          phase = 2;
+          phaseName = "Fase 2: Drilling Poin 4 vs 5 & Numerik";
+          tpl = fase2Cycle[dayInWeek];
+        } else if (weekIndex < 7) {
+          phase = 3;
+          phaseName = "Fase 3: Kecepatan CAT & Simulasi Intensif";
+          tpl = fase3Cycle[dayInWeek];
+        } else {
+          phase = 4;
+          phaseName = "Fase 4: Tapering & Final Review";
+          tpl = fase4Cycle[dayInWeek];
+        }
+
+        schedule.push({
+          dayNumber: i + 1,
+          weekNumber: weekIndex + 1,
+          phase,
+          phaseName,
+          dateISO: currentDate.toISOString().split("T")[0],
+          dateLabel: dayFormatter.format(currentDate),
+          ...tpl
+        });
+      }
+      return schedule;
+    }
+
+    const FULL_SCHEDULE = buildFullSchedule();
+
+    /*************************************************************************
+     * 5. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+     *************************************************************************/
+    const STORAGE_KEY = "skd_master_2026_state_v1";
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) { /* fallback default */ }
+      return {
+        checklist: {}, // { "day-1-mat": true, "day-1-sim": true, "day-1-eval": true }
+        tryoutHistory: [], // [{ date, mode, twk, tiu, tkp, total, maxTotal, passed, aiFeedback }]
+        errorLogs: [
+          {
+            id: Date.now(),
+            date: "15 Des 2026",
+            subtes: "TKP",
+            topik: "Adaptasi terhadap Perkembangan TIK",
+            note: "Jangan pilih opsi yang memakai AI publik gratis untuk data rahasia instansi, meskipun lebih cepat. Pilih yang aman + bantu rekan."
+          }
+        ]
+      };
+    }
+
+    let appState = loadState();
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) { /* ignore quota error */ }
+      updateGlobalProgressUI();
+    }
+
+    // Active UI State
+    let currentTab = "dashboard";
+    let scheduleFilterPhase = "all";
+    let materialSubtesTab = "TKP";
+
+    // Practice Tab State
+    let practiceState = {
+      subtes: "TKP",
+      topik: "Adaptasi terhadap Perkembangan TIK",
+      count: 3,
+      questions: FALLBACK_QUESTIONS.filter(q => q.subtes === "TKP"),
+      userAnswers: {}, // { idx: "A" }
+      revealed: {}, // { idx: true }
+      loading: false
+    };
+
+    // CAT Simulation State
+    let catState = {
+      active: false,
+      loading: false,
+      finished: false,
+      modeName: "",
+      questions: [],
+      currentIndex: 0,
+      answers: {}, // { idx: "A" }
+      doubt: {}, // { idx: true }
+      secondsLeft: 0,
+      timerId: null,
+      result: null,
+      aiReviewLoading: false,
+      aiReviewText: ""
+    };
+
+    /*************************************************************************
+     * 6. UI UTILITIES (TOAST, MODAL, PROGRESS, NAVIGATION)
+     *************************************************************************/
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const colors = {
+        info: "bg-slate-900 text-white",
+        success: "bg-emerald-600 text-white",
+        warning: "bg-amber-500 text-white",
+        error: "bg-rose-600 text-white"
+      };
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center justify-between gap-3 fade-in ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.3s";
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById("custom-modal");
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-message").textContent = message;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      const btnCancel = document.getElementById("modal-cancel");
+      const btnConfirm = document.getElementById("modal-confirm");
+
+      const close = () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      };
+
+      btnCancel.onclick = close;
+      btnConfirm.onclick = () => {
+        close();
+        onConfirm();
+      };
+    }
+
+    function getScheduleProgress() {
+      const totalTasks = FULL_SCHEDULE.length * 3;
+      let done = 0;
+      FULL_SCHEDULE.forEach(d => {
+        if (appState.checklist[`d${d.dayNumber}-mat`]) done++;
+        if (appState.checklist[`d${d.dayNumber}-sim`]) done++;
+        if (appState.checklist[`d${d.dayNumber}-eval`]) done++;
+      });
+      const pct = Math.round((done / totalTasks) * 100);
+      return { done, totalTasks, pct };
+    }
+
+    function updateGlobalProgressUI() {
+      const { pct } = getScheduleProgress();
+      const sideText = document.getElementById("sidebar-progress-text");
+      const sideBar = document.getElementById("sidebar-progress-bar");
+      const mobBadge = document.getElementById("mobile-progress-badge");
+      if (sideText) sideText.textContent = `${pct}%`;
+      if (sideBar) sideBar.style.width = `${pct}%`;
+      if (mobBadge) mobBadge.textContent = `${pct}% Selesai`;
+    }
+
+    const NAV_ITEMS = [
+      { id: "dashboard", label: "Dashboard", shortLabel: "Beranda", icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>` },
+      { id: "schedule", label: "Jadwal 15 Des", shortLabel: "Jadwal", icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>` },
+      { id: "materials", label: "Materi 90% SKD", shortLabel: "Materi", icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>` },
+      { id: "practice", label: "Latihan & Trik AI", shortLabel: "Latihan", icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>` },
+      { id: "cat", label: "Simulasi CAT AI", shortLabel: "CAT AI", icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>` },
+      { id: "errorlog", label: "Error Log & Skor", shortLabel: "Evaluasi", icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>` }
+    ];
+
+    function renderNavigation() {
+      const desktopNav = document.getElementById("desktop-nav");
+      const mobileNav = document.getElementById("mobile-nav");
+
+      desktopNav.innerHTML = NAV_ITEMS.map(item => {
+        const active = currentTab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${active ? 'bg-indigo-600 text-white shadow-md shadow-indigo-900/40' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}">
+            ${item.icon}
+            <span>${item.label}</span>
+          </button>
+        `;
+      }).join("");
+
+      mobileNav.innerHTML = NAV_ITEMS.map(item => {
+        const active = currentTab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-xl transition flex-1 ${active ? 'text-indigo-600 bg-indigo-50/70 font-bold' : 'text-slate-500 font-medium'}">
+            ${item.icon}
+            <span class="text-[10px] mt-0.5 leading-tight">${item.shortLabel}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function switchTab(tabId) {
+      if (catState.active && !catState.finished && tabId !== "cat") {
+        openConfirmModal(
+          "Simulasi CAT Sedang Berlangsung",
+          "Timer simulasi CAT masih berjalan. Apakah Anda yakin ingin berpindah halaman? Simulasi akan tetap berjalan di latar belakang.",
+          () => {
+            currentTab = tabId;
+            renderApp();
+          }
+        );
+        return;
+      }
+      currentTab = tabId;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderApp();
+    }
+
+    /*************************************************************************
+     * 7. RENDERER: DASHBOARD
+     *************************************************************************/
+    function renderDashboard() {
+      const { done, totalTasks, pct } = getScheduleProgress();
+      const todaySchedule = FULL_SCHEDULE[0]; // Mulai 15 Des 2026 sebagai fokus utama / hari ke-1 yang belum selesai
+      const nextUnfinished = FULL_SCHEDULE.find(d =>
+        !appState.checklist[`d${d.dayNumber}-mat`] ||
+        !appState.checklist[`d${d.dayNumber}-sim`] ||
+        !appState.checklist[`d${d.dayNumber}-eval`]
+      ) || todaySchedule;
+
+      const lastTryout = appState.tryoutHistory[0];
+      const avgPct = appState.tryoutHistory.length
+        ? Math.round(appState.tryoutHistory.reduce((acc, t) => acc + (t.total / t.maxTotal) * 100, 0) / appState.tryoutHistory.length)
+        : 0;
+
+      return `
+        <div class="space-y-6 fade-in">
+          <!-- Hero Banner -->
+          <div class="rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+            <div class="relative z-10 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold text-emerald-300 mb-3">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Kurikulum Resmi KepmenPANRB 674/2026 • Gemini AI Aktif
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Siap Tembus SKD CPNS 2026!</h2>
+              <p class="text-indigo-100 text-sm sm:text-base leading-relaxed mb-5">
+                Jadwal terstruktur mulai <strong>15 Desember 2026</strong> dengan prioritas menaikkan skor <strong>TKP (≥ 190)</strong> dan menguasai materi revisi <strong>TIU & TWK 2026</strong>. Soal latihan & CAT dapat di-generate terus menerus via AI Gemini agar tidak monoton.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="switchTab('schedule')" class="px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-sm hover:bg-indigo-50 transition shadow-md">
+                  Mulai Target Hari Ini
+                </button>
+                <button onclick="switchTab('cat')" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-600 transition shadow-md">
+                  Simulasi CAT AI Sekarang
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Progres Jadwal</p>
+              <p class="text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1">${pct}%</p>
+              <p class="text-xs text-slate-500 mt-1">${done} / ${totalTasks} target tuntas</p>
+            </div>
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Simulasi CAT</p>
+              <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">${appState.tryoutHistory.length}x</p>
+              <p class="text-xs text-slate-500 mt-1">Rata-rata capaian: ${avgPct}%</p>
+            </div>
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Ambang Batas SKD</p>
+              <p class="text-lg sm:text-xl font-extrabold text-slate-800 mt-1.5">65 • 80 • 166</p>
+              <p class="text-xs text-slate-500 mt-1">TWK • TIU • TKP (Total 311)</p>
+            </div>
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Catatan Error Log</p>
+              <p class="text-2xl sm:text-3xl font-extrabold text-amber-500 mt-1">${appState.errorLogs.length}</p>
+              <p class="text-xs text-slate-500 mt-1">Pola jebakan tersimpan</p>
+            </div>
+          </div>
+
+          <!-- Target Hari Aktif -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 mb-1">
+                  Target Aktif • Hari ke-${nextUnfinished.dayNumber} (${nextUnfinished.dateLabel})
+                </span>
+                <h3 class="text-lg font-bold text-slate-900">${nextUnfinished.topic}</h3>
+              </div>
+              <span class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700">⏱ ${nextUnfinished.duration}</span>
+            </div>
+            <div class="p-5 sm:p-6 grid sm:grid-cols-3 gap-4">
+              ${renderDayTaskCheckbox(nextUnfinished.dayNumber, "mat", "1. Target Materi", nextUnfinished.materialTarget)}
+              ${renderDayTaskCheckbox(nextUnfinished.dayNumber, "sim", "2. Simulasi Soal", nextUnfinished.simTarget)}
+              ${renderDayTaskCheckbox(nextUnfinished.dayNumber, "eval", "3. Evaluasi Jawaban", nextUnfinished.evalTarget)}
+            </div>
+            <div class="px-5 sm:px-6 pb-5 flex flex-wrap gap-2.5">
+              <button onclick="jumpToPractice('${nextUnfinished.subtes}', '${nextUnfinished.quickTopic}')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-700 transition">
+                ⚡ Latihan Soal AI Topik Ini
+              </button>
+              <button onclick="switchTab('materials')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-200 transition">
+                📖 Buka Materi 90%
+              </button>
+            </div>
+          </div>
+
+          <!-- Ringkasan Revisi CPNS 2026 -->
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5">
+              <span class="text-xs font-bold text-emerald-700 uppercase">Revisi TKP 2026 (45%)</span>
+              <h4 class="font-bold text-slate-900 mt-1">Adaptasi Perkembangan TIK</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Fokus pada SPBE, etika penggunaan AI, keamanan siber, dan mendampingi rekan kerja yang kesulitan teknologi.</p>
+            </div>
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5">
+              <span class="text-xs font-bold text-indigo-700 uppercase">Revisi TIU 2026 (35%)</span>
+              <h4 class="font-bold text-slate-900 mt-1">Induktif, Matriks & 3 Data</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Analogi kata & ketidaksamaan dihapus! Diganti <strong>Penalaran Induktif</strong>, <strong>Penalaran Matriks 3×3</strong>, dan <strong>Kuantitatif 2–3 Data</strong>.</p>
+            </div>
+            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5">
+              <span class="text-xs font-bold text-amber-700 uppercase">Revisi TWK 2026 (20%)</span>
+              <h4 class="font-bold text-slate-900 mt-1">4 Konsensus & Literasi Teks</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Berbasis studi kasus HOTS pada Empat Konsensus Kebangsaan serta kemampuan mengevaluasi & merefleksi teks Bahasa Indonesia.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDayTaskCheckbox(dayNum, type, label, desc) {
+      const key = `d${dayNum}-${type}`;
+      const checked = !!appState.checklist[key];
+      return `
+        <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${checked ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50 border-slate-200 hover:border-indigo-300'}">
+          <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleChecklist('${key}')" class="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" />
+          <div class="min-w-0">
+            <p class="text-xs font-bold ${checked ? 'text-emerald-800 line-through' : 'text-slate-800'}">${label}</p>
+            <p class="text-xs ${checked ? 'text-emerald-700/80' : 'text-slate-600'} mt-0.5 leading-relaxed">${desc}</p>
+          </div>
+        </label>
+      `;
+    }
+
+    function toggleChecklist(key) {
+      appState.checklist[key] = !appState.checklist[key];
+      saveState();
+      renderApp();
+    }
+
+    /*************************************************************************
+     * 8. RENDERER: JADWAL HARIAN (15 DES 2026 - 15 FEB 2027)
+     *************************************************************************/
+    function renderSchedule() {
+      const phases = [
+        { id: "all", label: "Semua (63 Hari)" },
+        { id: "1", label: "Fase 1 (15–28 Des)" },
+        { id: "2", label: "Fase 2 (29 Des–18 Jan)" },
+        { id: "3", label: "Fase 3 (19 Jan–1 Feb)" },
+        { id: "4", label: "Fase 4 (2–15 Feb)" }
+      ];
+
+      const filtered = scheduleFilterPhase === "all"
+        ? FULL_SCHEDULE
+        : FULL_SCHEDULE.filter(d => String(d.phase) === scheduleFilterPhase);
+
+      const badgeColor = (sub) => {
+        if (sub === "TKP") return "bg-emerald-100 text-emerald-800";
+        if (sub === "TIU") return "bg-indigo-100 text-indigo-800";
+        if (sub === "TWK") return "bg-amber-100 text-amber-800";
+        if (sub === "SIMULASI") return "bg-rose-100 text-rose-800";
+        return "bg-slate-200 text-slate-800";
+      };
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900">Jadwal Belajar Harian SKD 2026</h2>
+              <p class="text-sm text-slate-600 mt-1">Dimulai <strong>Selasa, 15 Desember 2026</strong> sampai <strong>15 Februari 2027</strong>. Centang 3 target setiap hari!</p>
+            </div>
+            <button onclick="resetScheduleConfirm()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 transition">
+              Reset Progres
+            </button>
+          </div>
+
+          <!-- Filter Fase -->
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${phases.map(p => `
+              <button onclick="setScheduleFilter('${p.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${scheduleFilterPhase === p.id ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}">
+                ${p.label}
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- Daftar Kartu Harian -->
+          <div class="space-y-4">
+            ${filtered.map(d => {
+              const allDone = appState.checklist[`d${d.dayNumber}-mat`] && appState.checklist[`d${d.dayNumber}-sim`] && appState.checklist[`d${d.dayNumber}-eval`];
+              return `
+                <div class="bg-white rounded-2xl border ${allDone ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-200'} shadow-sm overflow-hidden">
+                  <div class="px-5 py-4 bg-slate-50/70 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${badgeColor(d.subtes)}">${d.subtes}</span>
+                      <span class="text-xs font-bold text-slate-500">Hari ${d.dayNumber} • ${d.dateLabel}</span>
+                      ${allDone ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500 text-white">✓ Tuntas</span>` : ""}
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-medium text-slate-500">⏱ ${d.duration}</span>
+                      <button onclick="jumpToPractice('${d.subtes}', '${d.quickTopic}')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold transition">
+                        Latihan AI →
+                      </button>
+                    </div>
+                  </div>
+                  <div class="p-5">
+                    <h3 class="font-bold text-slate-900 text-base mb-3">${d.topic}</h3>
+                    <div class="grid md:grid-cols-3 gap-3">
+                      ${renderDayTaskCheckbox(d.dayNumber, "mat", "Materi Target", d.materialTarget)}
+                      ${renderDayTaskCheckbox(d.dayNumber, "sim", "Simulasi Soal", d.simTarget)}
+                      ${renderDayTaskCheckbox(d.dayNumber, "eval", "Evaluasi Jawaban", d.evalTarget)}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function setScheduleFilter(phaseId) {
+      scheduleFilterPhase = phaseId;
+      renderApp();
+    }
+
+    function resetScheduleConfirm() {
+      openConfirmModal(
+        "Reset Progres Jadwal?",
+        "Semua tanda centang target harian Anda akan dikosongkan kembali. Riwayat tryout dan Error Log tidak akan dihapus.",
+        () => {
+          appState.checklist = {};
+          saveState();
+          renderApp();
+          showToast("Progres jadwal berhasil direset.", "info");
+        }
+      );
+    }
+
+    /*************************************************************************
+     * 9. RENDERER: MATERI ESENSIAL 90% SKD + TRIK BIMBEL
+     *************************************************************************/
+    function renderMaterials() {
+      const subtesList = [
+        { id: "TKP", label: "TKP (6 Tema + Revisi TIK)", color: "emerald" },
+        { id: "TIU", label: "TIU (Revisi Induktif & Matriks)", color: "indigo" },
+        { id: "TWK", label: "TWK (4 Konsensus & Bahasa)", color: "amber" }
+      ];
+
+      const items = ESSENTIAL_MATERIALS[materialSubtesTab] || [];
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 mb-2">Kurikulum Esensial 90% Penguasaan SKD</span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Materi Inti & Trik Cepat ala Bimbel</h2>
+            <p class="text-sm text-slate-600 mt-1">Kuasai seluruh konsep inti, kata kunci, dan trik cepat di bawah ini untuk menaklukkan 90% variasi soal SKD CPNS 2026.</p>
+          </div>
+
+          <!-- Subtes Tabs -->
+          <div class="flex flex-wrap gap-2">
+            ${subtesList.map(s => `
+              <button onclick="setMaterialSubtes('${s.id}')" class="px-4 py-2.5 rounded-xl text-sm font-bold transition ${materialSubtesTab === s.id ? 'bg-slate-900 text-white shadow-md' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}">
+                ${s.label}
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- Cards -->
+          <div class="grid lg:grid-cols-2 gap-5">
+            ${items.map(m => `
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${m.badge.includes('2026') ? 'bg-rose-100 text-rose-700' : 'bg-indigo-100 text-indigo-700'}">${m.badge}</span>
+                    <span class="text-xs font-semibold text-slate-500">${m.targetScore}</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900 mb-2">${m.title}</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed mb-4">${m.summary}</p>
+
+                  <!-- Kata Kunci -->
+                  <div class="mb-4">
+                    <p class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Kata Kunci Wajib Hafal:</p>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${m.keywords.map(k => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">${k}</span>`).join("")}
+                    </div>
+                  </div>
+
+                  <!-- Trik Cepat Bimbel -->
+                  <div class="p-4 rounded-xl bg-gradient-to-r from-indigo-50 to-emerald-50 border border-indigo-100 mb-3">
+                    <p class="text-xs font-extrabold text-indigo-700 uppercase tracking-wider mb-1">⚡ Trik Cepat ala Bimbel</p>
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">${m.fastTrick}</p>
+                  </div>
+
+                  <!-- Jebakan -->
+                  <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/70 mb-4">
+                    <p class="text-xs text-amber-900 leading-relaxed"><strong>⚠️ ${m.exampleTrap.split(':')[0]}:</strong>${m.exampleTrap.split(':').slice(1).join(':')}</p>
+                  </div>
+                </div>
+
+                <button onclick="jumpToPractice('${materialSubtesTab}', '${m.title.split('(')[0].trim()}')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-bold transition">
+                  Latihan Soal AI Materi Ini →
+                </button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function setMaterialSubtes(sub) {
+      materialSubtesTab = sub;
+      renderApp();
+    }
+
+    /*************************************************************************
+     * 10. RENDERER: LATIHAN SOAL & PEMBAHASAN PER KISI-KISI (GEMINI AI)
+     *************************************************************************/
+    const TOPIC_OPTIONS = {
+      TKP: [
+        "Adaptasi terhadap Perkembangan TIK",
+        "Pelayanan Publik",
+        "Jejaring Kerja",
+        "Profesionalisme",
+        "Sosial Budaya",
+        "Anti-Radikalisme"
+      ],
+      TIU: [
+        "Penalaran Induktif",
+        "Penalaran Matriks",
+        "Perbandingan Kuantitatif (2-3 Data)",
+        "Silogisme & Penalaran Analitis",
+        "Berhitung Cepat, Deret & Soal Cerita"
+      ],
+      TWK: [
+        "Empat Konsensus Kebangsaan",
+        "Bahasa Indonesia",
+        "Integritas & Anti-Korupsi",
+        "Nasionalisme & Bela Negara"
+      ]
+    };
+
+    function jumpToPractice(subtes, topic) {
+      if (subtes === "SIMULASI" || topic === "Simulasi Campuran") {
+        switchTab("cat");
+        return;
+      }
+      const validSub = TOPIC_OPTIONS[subtes] ? subtes : "TKP";
+      practiceState.subtes = validSub;
+      const matchedTopic = TOPIC_OPTIONS[validSub].find(t => t.toLowerCase().includes(topic.toLowerCase().slice(0, 8))) || TOPIC_OPTIONS[validSub][0];
+      practiceState.topik = matchedTopic;
+      currentTab = "practice";
+      renderApp();
+      generatePracticeQuestionsAI();
+    }
+
+    function renderPractice() {
+      const topics = TOPIC_OPTIONS[practiceState.subtes] || [];
+      return `
+        <div class="space-y-6 fade-in">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Latihan Soal & Trik Cepat per Kisi-Kisi</h2>
+            <p class="text-sm text-slate-600 mt-1">Pilih topik, lalu klik <strong>Generate Soal Baru via Gemini AI</strong> agar soal selalu berganti dan tidak monoton.</p>
+          </div>
+
+          <!-- Control Bar -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm grid sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Subtes</label>
+              <select onchange="onPracticeSubtesChange(this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="TKP" ${practiceState.subtes === "TKP" ? "selected" : ""}>TKP (Skala 1–5)</option>
+                <option value="TIU" ${practiceState.subtes === "TIU" ? "selected" : ""}>TIU (Benar +5)</option>
+                <option value="TWK" ${practiceState.subtes === "TWK" ? "selected" : ""}>TWK (Benar +5)</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-1 lg:col-span-1">
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Topik Kisi-Kisi 2026</label>
+              <select onchange="practiceState.topik = this.value" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                ${topics.map(t => `<option value="${t}" ${practiceState.topik === t ? "selected" : ""}>${t}</option>`).join("")}
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Jumlah Soal Baru</label>
+              <select onchange="practiceState.count = Number(this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="3" ${practiceState.count === 3 ? "selected" : ""}>3 Soal HOTS</option>
+                <option value="5" ${practiceState.count === 5 ? "selected" : ""}>5 Soal HOTS</option>
+              </select>
+            </div>
+
+            <button onclick="generatePracticeQuestionsAI()" ${practiceState.loading ? "disabled" : ""} class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 disabled:opacity-60">
+              ${practiceState.loading ? `<div class="spinner !border-white/30 !border-t-white"></div><span>Membuat Soal...</span>` : `<span>✨ Generate Soal AI</span>`}
+            </button>
+          </div>
+
+          <!-- Questions List -->
+          ${practiceState.loading ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+              <div class="spinner mx-auto !w-10 !h-10"></div>
+              <p class="font-bold text-slate-800">Gemini AI sedang meracik soal baru berstandar CPNS 2026...</p>
+              <p class="text-xs text-slate-500">Topik: ${practiceState.subtes} — ${practiceState.topik} (lengkap dengan trik cepat ala bimbel)</p>
+            </div>
+          ` : `
+            <div class="space-y-5">
+              ${practiceState.questions.map((q, idx) => renderPracticeQuestionCard(q, idx)).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function onPracticeSubtesChange(val) {
+      practiceState.subtes = val;
+      practiceState.topik = TOPIC_OPTIONS[val][0];
+      practiceState.questions = FALLBACK_QUESTIONS.filter(q => q.subtes === val);
+      practiceState.userAnswers = {};
+      practiceState.revealed = {};
+      renderApp();
+    }
+
+    function renderPracticeQuestionCard(q, idx) {
+      const userAns = practiceState.userAnswers[idx];
+      const isRevealed = !!practiceState.revealed[idx];
+      const bestOpt = q.opsi.reduce((max, o) => o.skor > max.skor ? o : max, q.opsi[0]);
+      const chosenOpt = q.opsi.find(o => o.kode === userAns);
+
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-100 text-indigo-800">Soal #${idx + 1}</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">${q.subtes} • ${q.topik}</span>
+            </div>
+            ${isRevealed && chosenOpt ? `
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${chosenOpt.skor === 5 ? 'bg-emerald-100 text-emerald-700' : chosenOpt.skor >= 4 ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700'}">
+                Skor Anda: +${chosenOpt.skor}
+              </span>
+            ` : ""}
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed whitespace-pre-line mb-4">${q.pertanyaan}</p>
+
+          <!-- Options -->
+          <div class="space-y-2.5 mb-4">
+            ${q.opsi.map(o => {
+              let cls = "border-slate-200 bg-slate-50 hover:border-indigo-400";
+              if (isRevealed) {
+                if (o.skor === 5) cls = "border-emerald-500 bg-emerald-50 ring-1 ring-emerald-200";
+                else if (userAns === o.kode) cls = "border-amber-400 bg-amber-50";
+                else cls = "border-slate-200 bg-white opacity-80";
+              } else if (userAns === o.kode) {
+                cls = "border-indigo-600 bg-indigo-50 ring-1 ring-indigo-200";
+              }
+
+              return `
+                <button onclick="selectPracticeAnswer(${idx}, '${o.kode}')" class="w-full text-left p-3.5 rounded-xl border transition flex items-start justify-between gap-3 ${cls}">
+                  <div class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold ${userAns === o.kode ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-300 text-slate-700'}">${o.kode}</span>
+                    <span class="text-sm text-slate-800 leading-relaxed">${o.teks}</span>
+                  </div>
+                  ${isRevealed ? `<span class="shrink-0 px-2 py-0.5 rounded-md text-xs font-extrabold ${o.skor === 5 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">Poin ${o.skor}</span>` : ""}
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="toggleRevealPractice(${idx})" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${isRevealed ? 'bg-slate-200 text-slate-700' : 'bg-slate-900 text-white hover:bg-indigo-600'} transition">
+              ${isRevealed ? "Sembunyikan Pembahasan" : "🔍 Cek Jawaban & Trik Cepat"}
+            </button>
+            ${isRevealed ? `
+              <button onclick="saveToErrorLog('${q.subtes}', '${q.topik.replace(/'/g, "")}', '${q.trikCepat.replace(/'/g, "")}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+                📌 Simpan ke Error Log
+              </button>
+            ` : ""}
+          </div>
+
+          ${isRevealed ? `
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-3 fade-in">
+              <div class="p-4 rounded-xl bg-gradient-to-r from-indigo-50 to-emerald-50 border border-indigo-200/70">
+                <p class="text-xs font-extrabold text-indigo-700 uppercase mb-1">⚡ Trik Cepat ala Bimbel (Jawaban Terbaik: ${bestOpt.kode})</p>
+                <p class="text-sm text-slate-800 font-medium leading-relaxed">${q.trikCepat}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="text-xs font-extrabold text-slate-600 uppercase mb-1">📖 Pembahasan Lengkap</p>
+                <p class="text-sm text-slate-700 leading-relaxed">${q.pembahasan}</p>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function selectPracticeAnswer(idx, kode) {
+      practiceState.userAnswers[idx] = kode;
+      renderApp();
+    }
+
+    function toggleRevealPractice(idx) {
+      practiceState.revealed[idx] = !practiceState.revealed[idx];
+      renderApp();
+    }
+
+    async function generatePracticeQuestionsAI() {
+      if (practiceState.loading) return;
+      practiceState.loading = true;
+      practiceState.userAnswers = {};
+      practiceState.revealed = {};
+      renderApp();
+
+      const seed = Math.floor(Math.random() * 100000);
+      const isTKP = practiceState.subtes === "TKP";
+      const prompt = `Buatlah ${practiceState.count} soal latihan SKD CPNS 2026 (KepmenPANRB 674/2026) yang SANGAT FRESH, unik (variasi seed #${seed}), dan berstandar HOTS BKN.
+Subtes: ${practiceState.subtes}
+Topik spesifik: ${practiceState.topik}
+
+Aturan Wajib:
+1. ${isTKP ? "Karena ini TKP, semua 5 opsi (A, B, C, D, E) harus terlihat logis/menjebak dan memiliki skor UNIK masing-masing 5, 4, 3, 2, dan 1 (acak posisinya, jangan selalu A yang bernilai 5)." : "Karena ini " + practiceState.subtes + ", tepat satu opsi bernilai skor 5 dan empat lainnya bernilai 0 (acak posisi jawaban benar)."}
+2. Jika topik adalah Penalaran Matriks, sajikan matriks 3x3 secara jelas menggunakan teks simbol/deskripsi baris 1, baris 2, baris 3 yang mudah dibaca.
+3. Jika topik adalah Perbandingan Kuantitatif (2-3 Data), wajib melibatkan 2 atau 3 variabel (misal X, Y, Z).
+4. Kolom 'trikCepat' harus berisi teknik penyelesaian super cepat (10-20 detik) ala tentor bimbel profesional (seperti eliminasi ekstrem, kata kunci, pecahan istimewa, atau metode P-C-E).
+5. Gunakan Bahasa Indonesia baku yang baik dan jelas.`;
+
+      try {
+        const data = await callGeminiAPI({
+          prompt,
+          systemInstruction: "Anda adalah Master Tentor Bimbel CPNS Nasional spesialis kisi-kisi terbaru KepmenPANRB 674/2026.",
+          responseSchema: QUESTION_SCHEMA
+        });
+        if (Array.isArray(data) && data.length > 0) {
+          practiceState.questions = data;
+          showToast(`Berhasil membuat ${data.length} soal baru via Gemini AI!`, "success");
+        } else {
+          throw new Error("Format soal tidak valid.");
+        }
+      } catch (err) {
+        showToast("Gagal terhubung ke Gemini AI, menampilkan bank soal cadangan.", "warning");
+        practiceState.questions = FALLBACK_QUESTIONS.filter(q => q.subtes === practiceState.subtes);
+      } finally {
+        practiceState.loading = false;
+        renderApp();
+      }
+    }
+
+    /*************************************************************************
+     * 11. RENDERER: SIMULASI UJIAN CAT BKN + EVALUASI AI
+     *************************************************************************/
+    const CAT_MODES = [
+      { id: "mix", title: "Simulasi SKD Campuran AI", desc: "3 TWK + 4 TIU (Revisi) + 5 TKP = 12 Soal HOTS", minutes: 12, badge: "REKOMENDASI", promptDetail: "Buat tepat 12 soal: 3 soal TWK (Empat Konsensus, Bahasa Indonesia, Integritas), 4 soal TIU (Penalaran Induktif, Penalaran Matriks 3x3 dalam teks, Perbandingan Kuantitatif 3 variabel, Silogisme), dan 5 soal TKP (Adaptasi TIK/AI, Pelayanan Publik, Jejaring Kerja, Profesionalisme, Anti-Radikalisme)." },
+      { id: "tkp", title: "Simulasi Fokus TKP (Naik Skor)", desc: "10 Soal TKP 6 Tema + Adaptasi TIK/AI", minutes: 10, badge: "PRIORITAS TKP", promptDetail: "Buat tepat 10 soal TKP HOTS menjebak yang mencakup Adaptasi TIK/AI/SPBE (3 soal), Pelayanan Publik (2 soal), Jejaring Kerja (2 soal), Profesionalisme (1 soal), Sosial Budaya (1 soal), dan Anti-Radikalisme (1 soal). Setiap soal wajib memiliki skor opsi unik 5,4,3,2,1 secara acak." },
+      { id: "tiu", title: "Simulasi Fokus TIU Revisi 2026", desc: "10 Soal (Induktif, Matriks, Kuantitatif 3 Data)", minutes: 12, badge: "MATERI BARU", promptDetail: "Buat tepat 10 soal TIU revisi 2026: 3 soal Penalaran Induktif, 3 soal Penalaran Matriks 3x3 berbasis teks/simbol jelas, 2 soal Perbandingan Kuantitatif 2-3 variabel, dan 2 soal Berhitung Cepat/Deret." },
+      { id: "twk", title: "Simulasi Fokus TWK HOTS 2026", desc: "10 Soal (4 Konsensus, Bahasa Indonesia, Integritas)", minutes: 10, badge: "HOTS KASUS", promptDetail: "Buat tepat 10 soal TWK HOTS studi kasus 2026: 3 soal Empat Konsensus Kebangsaan, 3 soal Bahasa Indonesia (evaluasi teks & kalimat efektif), 2 soal Integritas, dan 2 soal Bela Negara/Nasionalisme." }
+    ];
+
+    function renderCAT() {
+      if (catState.loading) {
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-4 fade-in">
+            <div class="spinner mx-auto !w-12 !h-12"></div>
+            <h3 class="text-xl font-extrabold text-slate-900">Menyiapkan Ruang Ujian CAT AI...</h3>
+            <p class="text-sm text-slate-600 max-w-md mx-auto">Gemini AI sedang menyusun paket soal baru yang unik untuk <strong>${catState.modeName}</strong>. Bersiaplah fokus seperti ujian BKN asli!</p>
+          </div>
+        `;
+      }
+
+      if (catState.active && !catState.finished) {
+        return renderActiveCATExam();
+      }
+
+      if (catState.finished && catState.result) {
+        return renderCATResult();
+      }
+
+      // Menu Pemilihan Paket CAT
+      return `
+        <div class="space-y-6 fade-in">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 mb-2">Simulasi Real-Time ala CAT BKN</span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Simulasi Ujian CAT & Evaluasi AI</h2>
+            <p class="text-sm text-slate-600 mt-1">Setiap kali mulai, soal dibuat baru oleh <strong>Gemini AI</strong>. Dilengkapi timer hitung mundur, status ragu-ragu, cek ambang batas, dan analisis kelemahan personal.</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            ${CAT_MODES.map(m => `
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between hover:border-indigo-300 transition">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-indigo-50 text-indigo-700">${m.badge}</span>
+                    <span class="text-xs font-bold text-slate-500">⏱ ${m.minutes} Menit</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">${m.title}</h3>
+                  <p class="text-sm text-slate-600 mb-5">${m.desc}</p>
+                </div>
+                <button onclick="startCATMode('${m.id}')" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-sm transition shadow-sm">
+                  Mulai Simulasi CAT (Generate AI) →
+                </button>
+              </div>
+            `).join("")}
+          </div>
+
+          <!-- Aturan Waktu CAT BKN -->
+          <div class="bg-slate-900 text-slate-200 rounded-2xl p-6">
+            <h4 class="font-bold text-white text-sm mb-2">💡 Strategi Manajemen Waktu CAT BKN Asli (110 Soal / 100 Menit)</h4>
+            <div class="grid sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-slate-800 p-3.5 rounded-xl">
+                <p class="font-bold text-amber-400">1. TWK (20 Menit)</p>
+                <p class="text-slate-300 mt-1">30 soal. Maksimal 40 detik/soal. Baca pertanyaan dulu baru teks.</p>
+              </div>
+              <div class="bg-slate-800 p-3.5 rounded-xl">
+                <p class="font-bold text-indigo-400">2. TIU (35 Menit)</p>
+                <p class="text-slate-300 mt-1">35 soal. Lewati hitung panjang jika > 1 menit, tandai Ragu-ragu.</p>
+              </div>
+              <div class="bg-slate-800 p-3.5 rounded-xl">
+                <p class="font-bold text-emerald-400">3. TKP (45 Menit)</p>
+                <p class="text-slate-300 mt-1">45 soal. Jangan sampai kosong! Eliminasi opsi emosional/pasif.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function startCATMode(modeId) {
+      const mode = CAT_MODES.find(m => m.id === modeId);
+      if (!mode) return;
+
+      catState.loading = true;
+      catState.active = false;
+      catState.finished = false;
+      catState.modeName = mode.title;
+      catState.answers = {};
+      catState.doubt = {};
+      catState.currentIndex = 0;
+      catState.result = null;
+      catState.aiReviewText = "";
+      renderApp();
+
+      const seed = Math.floor(Math.random() * 999999);
+      const prompt = `${mode.promptDetail}
+Variasi seed unik: #${seed}.
+Pastikan setiap soal berkualitas tinggi sesuai KepmenPANRB 674/2026, opsi A-E lengkap, skor akurat (TKP: 5,4,3,2,1 unik acak; TIU/TWK: 5 untuk benar, 0 untuk salah), serta dilengkapi trikCepat dan pembahasan.`;
+
+      try {
+        const qs = await callGeminiAPI({
+          prompt,
+          systemInstruction: "Anda adalah tim pembuat soal CAT BKN CPNS 2026 profesional.",
+          responseSchema: QUESTION_SCHEMA
+        });
+        if (!Array.isArray(qs) || qs.length === 0) throw new Error("Kosong");
+        catState.questions = qs;
+      } catch (err) {
+        showToast("Menggunakan paket simulasi cadangan karena koneksi AI sedang sibuk.", "warning");
+        catState.questions = [...FALLBACK_QUESTIONS];
+      }
+
+      catState.loading = false;
+      catState.active = true;
+      catState.secondsLeft = mode.minutes * 60;
+      startCATTimer();
+      renderApp();
+    }
+
+    function startCATTimer() {
+      if (catState.timerId) clearInterval(catState.timerId);
+      catState.timerId = setInterval(() => {
+        catState.secondsLeft--;
+        const timerEl = document.getElementById("cat-timer-display");
+        if (timerEl) timerEl.textContent = formatTime(catState.secondsLeft);
+        if (catState.secondsLeft <= 0) {
+          clearInterval(catState.timerId);
+          finishCATExam(true);
+        }
+      }, 1000);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(Math.max(0, sec) / 60);
+      const s = Math.max(0, sec) % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderActiveCATExam() {
+      const q = catState.questions[catState.currentIndex];
+      const answeredCount = Object.keys(catState.answers).length;
+      const total = catState.questions.length;
+      const currentAns = catState.answers[catState.currentIndex];
+      const isDoubt = !!catState.doubt[catState.currentIndex];
+
+      return `
+        <div class="space-y-5 fade-in">
+          <!-- CAT Top Bar -->
+          <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-md">
+            <div>
+              <p class="text-xs text-indigo-300 font-semibold">${catState.modeName}</p>
+              <h3 class="font-bold text-base">Soal ${catState.currentIndex + 1} dari ${total} <span class="text-xs font-normal text-slate-400">(${answeredCount} terjawab)</span></h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 font-mono text-lg font-extrabold ${catState.secondsLeft < 120 ? 'text-rose-400 animate-pulse' : 'text-emerald-400'}" id="cat-timer-display">
+                ${formatTime(catState.secondsLeft)}
+              </div>
+              <button onclick="confirmFinishCAT()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition">
+                Selesai Ujian
+              </button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-5">
+            <!-- Area Soal -->
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+              <div class="flex items-center gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-100 text-indigo-800">${q.subtes}</span>
+                <span class="text-xs font-semibold text-slate-500">${q.topik}</span>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed whitespace-pre-line mb-5">${q.pertanyaan}</p>
+
+              <div class="space-y-2.5 mb-6">
+                ${q.opsi.map(o => `
+                  <button onclick="selectCATAnswer('${o.kode}')" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${currentAns === o.kode ? 'border-indigo-600 bg-indigo-50 ring-1 ring-indigo-200' : 'border-slate-200 bg-slate-50 hover:border-indigo-300'}">
+                    <span class="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold ${currentAns === o.kode ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-300 text-slate-700'}">${o.kode}</span>
+                    <span class="text-sm text-slate-800 leading-relaxed">${o.teks}</span>
+                  </button>
+                `).join("")}
+              </div>
+
+              <!-- Nav Controls -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                <button onclick="moveCATQuestion(-1)" ${catState.currentIndex === 0 ? "disabled" : ""} class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40 transition">
+                  ← Sebelumnya
+                </button>
+                <button onclick="toggleCATDoubt()" class="px-4 py-2.5 rounded-xl text-sm font-bold border transition ${isDoubt ? 'bg-amber-400 text-slate-900 border-amber-500' : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'}">
+                  ${isDoubt ? "✓ Ditandai Ragu" : "⚑ Ragu-ragu"}
+                </button>
+                ${catState.currentIndex < total - 1 ? `
+                  <button onclick="moveCATQuestion(1)" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+                    Simpan & Lanjut →
+                  </button>
+                ` : `
+                  <button onclick="confirmFinishCAT()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">
+                    Kumpulkan Jawaban ✓
+                  </button>
+                `}
+              </div>
+            </div>
+
+            <!-- Panel Navigasi Nomor ala CAT BKN -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 h-fit">
+              <h4 class="font-bold text-slate-800 text-sm mb-3">Navigasi Nomor Soal</h4>
+              <div class="grid grid-cols-5 gap-2 mb-4">
+                ${catState.questions.map((_, i) => {
+                  const ans = !!catState.answers[i];
+                  const dbt = !!catState.doubt[i];
+                  const cur = i === catState.currentIndex;
+                  let cls = "bg-slate-100 text-slate-600 border-slate-200";
+                  if (dbt) cls = "bg-amber-400 text-slate-900 border-amber-500";
+                  else if (ans) cls = "bg-emerald-500 text-white border-emerald-600";
+                  if (cur) cls += " ring-2 ring-indigo-600 ring-offset-1";
+                  return `<button onclick="jumpCATQuestion(${i})" class="h-10 rounded-xl border text-xs font-extrabold transition ${cls}">${i + 1}</button>`;
+                }).join("")}
+              </div>
+              <div class="flex flex-wrap gap-3 text-[11px] text-slate-600 pt-3 border-t border-slate-100">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Terjawab</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>Ragu-ragu</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200"></span>Kosong</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectCATAnswer(kode) {
+      catState.answers[catState.currentIndex] = kode;
+      renderApp();
+    }
+
+    function toggleCATDoubt() {
+      catState.doubt[catState.currentIndex] = !catState.doubt[catState.currentIndex];
+      renderApp();
+    }
+
+    function moveCATQuestion(delta) {
+      const next = catState.currentIndex + delta;
+      if (next >= 0 && next < catState.questions.length) {
+        catState.currentIndex = next;
+        renderApp();
+      }
+    }
+
+    function jumpCATQuestion(i) {
+      catState.currentIndex = i;
+      renderApp();
+    }
+
+    function confirmFinishCAT() {
+      const unanswered = catState.questions.length - Object.keys(catState.answers).length;
+      openConfirmModal(
+        "Kumpulkan Simulasi CAT?",
+        unanswered > 0
+          ? `Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin mengakhiri ujian dan melihat hasil evaluasi?`
+          : "Semua soal sudah terjawab. Akhiri ujian sekarang untuk melihat skor dan analisis AI?",
+        () => finishCATExam(false)
+      );
+    }
+
+    function finishCATExam(autoTimeout) {
+      if (catState.timerId) clearInterval(catState.timerId);
+      catState.active = false;
+      catState.finished = true;
+
+      let scores = { TWK: 0, TIU: 0, TKP: 0 };
+      let maxScores = { TWK: 0, TIU: 0, TKP: 0 };
+      let weakTopics = [];
+
+      catState.questions.forEach((q, idx) => {
+        const sub = ["TWK", "TIU", "TKP"].includes(q.subtes) ? q.subtes : "TKP";
+        maxScores[sub] += 5;
+        const userCode = catState.answers[idx];
+        const chosen = q.opsi.find(o => o.kode === userCode);
+        const pts = chosen ? chosen.skor : 0;
+        scores[sub] += pts;
+        if (pts < 4) weakTopics.push(`${sub} - ${q.topik} (skor ${pts}/5)`);
+      });
+
+      const total = scores.TWK + scores.TIU + scores.TKP;
+      const maxTotal = maxScores.TWK + maxScores.TIU + maxScores.TKP;
+
+      // Proporsi Passing Grade resmi: TWK 65/150 (43.3%), TIU 80/175 (45.7%), TKP 166/225 (73.8%)
+      const passTWK = maxScores.TWK === 0 || (scores.TWK / maxScores.TWK) >= 0.433;
+      const passTIU = maxScores.TIU === 0 || (scores.TIU / maxScores.TIU) >= 0.457;
+      const passTKP = maxScores.TKP === 0 || (scores.TKP / maxScores.TKP) >= 0.738;
+      const passed = passTWK && passTIU && passTKP;
+
+      const resObj = {
+        date: new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date()),
+        mode: catState.modeName,
+        scores,
+        maxScores,
+        total,
+        maxTotal,
+        passed,
+        weakTopics
+      };
+
+      catState.result = resObj;
+      appState.tryoutHistory.unshift(resObj);
+      saveState();
+
+      if (autoTimeout) showToast("Waktu habis! Jawaban otomatis dikumpulkan.", "warning");
+      renderApp();
+      requestAIResultEvaluation(resObj);
+    }
+
+    async function requestAIResultEvaluation(res) {
+      catState.aiReviewLoading = true;
+      renderApp();
+      try {
+        const prompt = `Saya baru selesai mengerjakan simulasi CAT CPNS 2026 (${res.mode}).
+Hasil saya:
+- TWK: ${res.scores.TWK}/${res.maxScores.TWK}
+- TIU: ${res.scores.TIU}/${res.maxScores.TIU}
+- TKP: ${res.scores.TKP}/${res.maxScores.TKP}
+- Total: ${res.total}/${res.maxTotal} (${res.passed ? "MEMENUHI AMBANG BATAS PROPORSIONAL" : "BELUM MEMENUHI AMBANG BATAS"})
+Topik yang skornya rendah (<4): ${res.weakTopics.length ? res.weakTopics.join(", ") : "Tidak ada, semua sangat baik!"}
+
+Berikan evaluasi singkat, tajam, dan memotivasi dalam 3 poin bullet (maksimal 120 kata) mengenai:
+1. Diagnosis kelemahan utama saya.
+2. 1 trik spesifik yang harus saya terapkan di latihan besok.
+3. Target skor berikutnya.`;
+        const text = await callGeminiAPI({
+          prompt,
+          systemInstruction: "Anda adalah coach pribadi CPNS 2026 yang suportif, analitis, dan to-the-point."
+        });
+        catState.aiReviewText = text;
+      } catch (e) {
+        catState.aiReviewText = "Fokus perbaiki topik dengan skor di bawah 4 dan catat polanya di menu Error Log agar skor TKP dan TIU Anda konsisten naik di simulasi berikutnya.";
+      } finally {
+        catState.aiReviewLoading = false;
+        renderApp();
+      }
+    }
+
+    function renderCATResult() {
+      const r = catState.result;
+      const pct = Math.round((r.total / r.maxTotal) * 100);
+      return `
+        <div class="space-y-6 fade-in">
+          <!-- Result Header -->
+          <div class="rounded-2xl p-6 sm:p-8 text-white shadow-lg ${r.passed ? 'bg-gradient-to-r from-emerald-600 to-teal-700' : 'bg-gradient-to-r from-rose-600 to-orange-600'}">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/20 uppercase">${r.passed ? "✓ LOLOS AMBANG BATAS PROPORSIONAL" : "⚠ PERLU DITINGKATKAN"}</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Skor Total: ${r.total} / ${r.maxTotal} (${pct}%)</h2>
+                <p class="text-sm text-white/90 mt-1">${r.mode} • ${r.date}</p>
+              </div>
+              <button onclick="resetCATView()" class="px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-slate-100 transition shadow">
+                Simulasi Baru →
+              </button>
+            </div>
+          </div>
+
+          <!-- Rincian Subtes -->
+          <div class="grid sm:grid-cols-3 gap-4">
+            ${["TWK", "TIU", "TKP"].map(s => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <p class="text-xs font-bold text-slate-500 uppercase">${s}</p>
+                <p class="text-2xl font-extrabold text-slate-900 mt-1">${r.scores[s]} <span class="text-sm font-medium text-slate-400">/ ${r.maxScores[s]}</span></p>
+                <p class="text-xs text-slate-500 mt-1">${r.maxScores[s] > 0 ? Math.round((r.scores[s]/r.maxScores[s])*100) + '% capaian' : 'Tidak diujikan di paket ini'}</p>
+              </div>
+            `).join("")}
+          </div>
+
+          <!-- AI Coach Evaluation -->
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 sm:p-6">
+            <h3 class="font-extrabold text-indigo-900 text-sm uppercase tracking-wider mb-2">✨ Analisis & Rekomendasi Coach Gemini AI</h3>
+            ${catState.aiReviewLoading ? `
+              <div class="flex items-center gap-3 text-sm text-indigo-700"><div class="spinner"></div><span>Menganalisis pola jawaban Anda...</span></div>
+            ` : `
+              <div class="text-sm text-slate-800 leading-relaxed whitespace-pre-line">${catState.aiReviewText}</div>
+            `}
+          </div>
+
+          <!-- Pembahasan Semua Nomor -->
+          <div class="space-y-4">
+            <h3 class="text-lg font-extrabold text-slate-900">Pembahasan & Trik Cepat Tiap Soal</h3>
+            ${catState.questions.map((q, idx) => {
+              const userCode = catState.answers[idx];
+              const chosen = q.opsi.find(o => o.kode === userCode);
+              const pts = chosen ? chosen.skor : 0;
+              const best = q.opsi.reduce((m, o) => o.skor > m.skor ? o : m, q.opsi[0]);
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">#${idx + 1} • ${q.subtes} — ${q.topik}</span>
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${pts === 5 ? 'bg-emerald-100 text-emerald-700' : pts >= 4 ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700'}">
+                      Jawaban Anda: ${userCode || "Kosong"} (+${pts}) | Terbaik: ${best.kode} (+5)
+                    </span>
+                  </div>
+                  <p class="text-sm font-medium text-slate-800 whitespace-pre-line mb-3">${q.pertanyaan}</p>
+                  <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 mb-2.5 text-xs sm:text-sm text-slate-800">
+                    <strong class="text-indigo-700">⚡ Trik Cepat:</strong> ${q.trikCepat}
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3"><strong>Pembahasan:</strong> ${q.pembahasan}</p>
+                  ${pts < 5 ? `
+                    <button onclick="saveToErrorLog('${q.subtes}', '${q.topik.replace(/'/g, "")}', '${q.trikCepat.replace(/'/g, "")}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+                      📌 Catat ke Error Log
+                    </button>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function resetCATView() {
+      catState.finished = false;
+      catState.active = false;
+      catState.result = null;
+      renderApp();
+    }
+
+    /*************************************************************************
+     * 12. RENDERER: ERROR LOG & RIWAYAT CAPAIAN SKOR
+     *************************************************************************/
+    function saveToErrorLog(subtes, topik, note) {
+      appState.errorLogs.unshift({
+        id: Date.now(),
+        date: new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric" }).format(new Date()),
+        subtes,
+        topik,
+        note
+      });
+      saveState();
+      showToast("Berhasil disimpan ke Error Log!", "success");
+    }
+
+    function addManualErrorLog(e) {
+      e.preventDefault();
+      const subtes = document.getElementById("err-subtes").value;
+      const topik = document.getElementById("err-topik").value.trim();
+      const note = document.getElementById("err-note").value.trim();
+      if (!topik || !note) {
+        showToast("Isi topik dan catatan evaluasi terlebih dahulu.", "warning");
+        return;
+      }
+      saveToErrorLog(subtes, topik, note);
+      renderApp();
+    }
+
+    function deleteErrorLog(id) {
+      appState.errorLogs = appState.errorLogs.filter(item => item.id !== id);
+      saveState();
+      renderApp();
+      showToast("Catatan dihapus.", "info");
+    }
+
+    function renderErrorLog() {
+      return `
+        <div class="space-y-6 fade-in">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Error Log & Riwayat Capaian Belajar</h2>
+            <p class="text-sm text-slate-600 mt-1">Kunci menaikkan skor TKP dari rendah ke 190+ adalah mencatat setiap pola kesalahan agar tidak terulang di hari-H.</p>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-6">
+            <!-- Form Tambah Error Log -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+              <h3 class="font-bold text-slate-900 text-base mb-4">➕ Tambah Catatan Error Log</h3>
+              <form onsubmit="addManualErrorLog(event)" class="space-y-3.5">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Subtes</label>
+                    <select id="err-subtes" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50 font-semibold">
+                      <option value="TKP">TKP</option>
+                      <option value="TIU">TIU</option>
+                      <option value="TWK">TWK</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Topik / Tema</label>
+                    <input id="err-topik" type="text" placeholder="Misal: Pelayanan Publik" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Mengapa Pilihan Lain Bernilai 5 / Benar?</label>
+                  <textarea id="err-note" rows="3" placeholder="Contoh: Opsi A skor 5 karena ada tindakan proaktif ke atasan, sedangkan pilihan saya hanya menunggu..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+                  Simpan ke Error Log
+                </button>
+              </form>
+            </div>
+
+            <!-- Riwayat Simulasi CAT -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+              <h3 class="font-bold text-slate-900 text-base mb-4">📊 Riwayat Skor Simulasi CAT</h3>
+              ${appState.tryoutHistory.length === 0 ? `
+                <div class="text-center py-8 text-slate-500 text-sm">
+                  Belum ada riwayat simulasi CAT. <br/>
+                  <button onclick="switchTab('cat')" class="mt-3 px-4 py-2 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-xs">Mulai Simulasi Pertama →</button>
+                </div>
+              ` : `
+                <div class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                  ${appState.tryoutHistory.map(h => {
+                    const p = Math.round((h.total / h.maxTotal) * 100);
+                    return `
+                      <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+                        <div>
+                          <p class="text-xs font-bold text-slate-800">${h.mode}</p>
+                          <p class="text-[11px] text-slate-500">${h.date} • TWK ${h.scores.TWK} | TIU ${h.scores.TIU} | TKP ${h.scores.TKP}</p>
+                        </div>
+                        <div class="text-right shrink-0">
+                          <span class="text-sm font-extrabold ${h.passed ? 'text-emerald-600' : 'text-rose-600'}">${h.total}/${h.maxTotal}</span>
+                          <p class="text-[10px] font-bold ${h.passed ? 'text-emerald-600' : 'text-rose-500'}">${p}% • ${h.passed ? 'Lulus PG' : 'Belum PG'}</p>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              `}
+            </div>
+          </div>
+
+          <!-- Daftar Error Log -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <h3 class="font-bold text-slate-900 text-base mb-4">📌 Daftar Catatan Jebakan & Evaluasi (${appState.errorLogs.length})</h3>
+            ${appState.errorLogs.length === 0 ? `
+              <p class="text-sm text-slate-500 text-center py-6">Belum ada catatan Error Log.</p>
+            ` : `
+              <div class="space-y-3">
+                ${appState.errorLogs.map(log => `
+                  <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200/80 flex items-start justify-between gap-4">
+                    <div>
+                      <div class="flex items-center gap-2 mb-1">
+                        <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-amber-200 text-amber-900">${log.subtes}</span>
+                        <span class="text-xs font-bold text-slate-800">${log.topik}</span>
+                        <span class="text-[11px] text-slate-400">• ${log.date}</span>
+                      </div>
+                      <p class="text-sm text-slate-700 leading-relaxed">${log.note}</p>
+                    </div>
+                    <button onclick="deleteErrorLog(${log.id})" class="text-xs font-bold text-rose-500 hover:text-rose-700 shrink-0 px-2 py-1">Hapus</button>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 13. MAIN RENDER CONTROLLER
+     *************************************************************************/
+    function renderApp() {
+      renderNavigation();
+      updateGlobalProgressUI();
+      const container = document.getElementById("app-content");
+
+      switch (currentTab) {
+        case "dashboard": container.innerHTML = renderDashboard(); break;
+        case "schedule": container.innerHTML = renderSchedule(); break;
+        case "materials": container.innerHTML = renderMaterials(); break;
+        case "practice": container.innerHTML = renderPractice(); break;
+        case "cat": container.innerHTML = renderCAT(); break;
+        case "errorlog": container.innerHTML = renderErrorLog(); break;
+        default: container.innerHTML = renderDashboard();
+      }
+    }
+
+    // Boot application
+    window.addEventListener("DOMContentLoaded", () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
