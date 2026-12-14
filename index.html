@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SKD Master CPNS 2026 — Jadwal, Materi 90% & Simulasi CAT AI</title>
+  <title>SKD Master CPNS 2026 — Jadwal, Materi 100% & Simulasi CAT AI</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -99,7 +99,7 @@
           <div id="sidebar-progress-bar" class="bg-gradient-to-r from-indigo-500 to-emerald-400 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
         </div>
         <p class="text-[11px] text-slate-400 mt-2">Target: <span class="text-white font-semibold">100% Kisi-Kisi • Skor 550</span></p>
-        <button onclick="openApiKeyModal()" class="mt-3 w-full py-1.5 px-3 rounded-lg bg-slate-700/80 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 transition">
+        <button id="sidebar-apikey-btn" onclick="openApiKeyModal()" class="mt-3 w-full py-2 px-3 rounded-lg bg-slate-700/80 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 transition flex items-center justify-center gap-1.5">
           🔑 Atur Gemini API Key
         </button>
       </div>
@@ -108,15 +108,20 @@
     <!-- Main Content Area -->
     <div class="flex-1 flex flex-col min-w-0">
       <!-- Mobile Header -->
-      <header class="lg:hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 py-3 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-extrabold text-sm">26</div>
-          <div>
-            <h1 class="font-bold text-slate-900 text-sm leading-tight">SKD Master 2026</h1>
-            <p class="text-[11px] text-indigo-600 font-medium">AI Powered • Revisi 2026</p>
+      <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-extrabold text-sm shrink-0">26</div>
+          <div class="min-w-0">
+            <h1 class="font-bold text-slate-900 text-sm leading-tight truncate">SKD Master 2026</h1>
+            <p class="text-[11px] text-indigo-600 font-medium truncate">AI Powered • Revisi 2026</p>
           </div>
         </div>
-        <span id="mobile-progress-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">0% Selesai</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="mobile-apikey-btn" onclick="openApiKeyModal()" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition flex items-center gap-1">
+            <span>🔑</span><span>API Key</span>
+          </button>
+          <span id="mobile-progress-badge" class="text-[11px] font-bold px-2 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">0%</span>
+        </div>
       </header>
 
       <!-- Dynamic Page Container -->
@@ -132,16 +137,29 @@
   </nav>
 
   <!-- API Key Settings Modal -->
-  <div id="apikey-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 fade-in">
-      <h3 class="text-lg font-bold text-slate-900 mb-1">Pengaturan Gemini API Key</h3>
-      <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-        Di lingkungan Canvas, API Key biasanya terisi otomatis. Jika Anda menjalankannya secara mandiri atau mengalami error koneksi, masukkan Gemini API Key Anda di bawah ini (tersimpan lokal di browser).
+  <div id="apikey-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 fade-in">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-lg font-extrabold text-slate-900">🔑 Pengaturan Gemini API Key</h3>
+        <button onclick="closeApiKeyModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+        Saat dibuka lewat <strong>Vercel / hosting mandiri</strong>, masukkan <strong>Gemini API Key gratis</strong> dari Google AI Studio agar fitur Generate Soal AI & Evaluasi CAT berjalan lancar (tersimpan aman di browser HP Anda saja).
       </p>
-      <input id="apikey-input" type="password" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-      <div class="flex justify-end gap-2.5">
-        <button onclick="closeApiKeyModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Tutup</button>
-        <button onclick="saveCustomApiKey()" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition">Simpan Key</button>
+      <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-100 text-[11px] text-indigo-900 mb-4 space-y-1">
+        <p class="font-bold">Cara dapat API Key Gratis (1 menit):</p>
+        <ol class="list-decimal pl-4 space-y-0.5">
+          <li>Buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="underline font-bold text-indigo-700">aistudio.google.com/apikey</a> (login akun Google Anda).</li>
+          <li>Klik <strong>Create API Key</strong>, lalu salin kode yang diawali <code>AIzaSy...</code></li>
+          <li>Tempel di kolom bawah ini lalu klik <strong>Simpan & Tes</strong>.</li>
+        </ol>
+      </div>
+      <label class="block text-xs font-bold text-slate-700 mb-1">Gemini API Key Anda</label>
+      <input id="apikey-input" type="password" placeholder="Tempel AIzaSy... di sini" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm mb-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <div id="apikey-test-status" class="hidden text-xs p-2.5 rounded-xl mb-3 font-medium"></div>
+      <div class="flex flex-wrap justify-end gap-2">
+        <button onclick="closeApiKeyModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Tutup</button>
+        <button id="btn-save-apikey" onclick="saveAndTestApiKey()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition">Simpan & Tes Koneksi</button>
       </div>
     </div>
   </div>
@@ -151,8 +169,8 @@
     /*************************************************************************
      * 1. KONFIGURASI & GEMINI API ENGINE (DENGAN EXPONENTIAL BACKOFF)
      *************************************************************************/
-    const apiKey = ""; // Disediakan otomatis oleh runtime Canvas
-    const GEMINI_MODELS = ["gemini-3-flash-preview", "gemini-2.5-flash"];
+    const apiKey = ""; // Disediakan otomatis saat dijalankan di Canvas; kosong saat di-deploy ke Vercel
+    const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3-flash-preview", "gemini-2.0-flash"];
     const API_KEY_STORAGE = "skd_master_2026_custom_apikey";
 
     function getActiveApiKey() {
@@ -163,9 +181,40 @@
       return apiKey;
     }
 
+    function hasConfiguredApiKey() {
+      return Boolean(getActiveApiKey());
+    }
+
+    function updateApiKeyButtonUI() {
+      const configured = hasConfiguredApiKey();
+      const mobBtn = document.getElementById("mobile-apikey-btn");
+      const sideBtn = document.getElementById("sidebar-apikey-btn");
+
+      if (mobBtn) {
+        if (configured) {
+          mobBtn.className = "text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition flex items-center gap-1";
+          mobBtn.innerHTML = `<span>✓</span><span>AI Aktif</span>`;
+        } else {
+          mobBtn.className = "text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition flex items-center gap-1";
+          mobBtn.innerHTML = `<span>🔑</span><span>API Key</span>`;
+        }
+      }
+      if (sideBtn) {
+        if (configured) {
+          sideBtn.className = "mt-3 w-full py-2 px-3 rounded-lg bg-emerald-600/20 border border-emerald-500/40 hover:bg-emerald-600/30 text-[11px] font-semibold text-emerald-300 transition flex items-center justify-center gap-1.5";
+          sideBtn.innerHTML = `✓ Gemini AI Terhubung`;
+        } else {
+          sideBtn.className = "mt-3 w-full py-2 px-3 rounded-lg bg-amber-500/20 border border-amber-400/40 hover:bg-amber-500/30 text-[11px] font-semibold text-amber-200 transition flex items-center justify-center gap-1.5";
+          sideBtn.innerHTML = `🔑 Atur Gemini API Key`;
+        }
+      }
+    }
+
     function openApiKeyModal() {
       const modal = document.getElementById("apikey-modal");
       const input = document.getElementById("apikey-input");
+      const statusBox = document.getElementById("apikey-test-status");
+      statusBox.classList.add("hidden");
       try {
         input.value = localStorage.getItem(API_KEY_STORAGE) || "";
       } catch (e) { input.value = ""; }
@@ -179,14 +228,46 @@
       modal.classList.remove("flex");
     }
 
-    function saveCustomApiKey() {
+    async function saveAndTestApiKey() {
       const val = document.getElementById("apikey-input").value.trim();
+      const statusBox = document.getElementById("apikey-test-status");
+      const btn = document.getElementById("btn-save-apikey");
+
       try {
         if (val) localStorage.setItem(API_KEY_STORAGE, val);
         else localStorage.removeItem(API_KEY_STORAGE);
       } catch (e) { /* ignore */ }
-      closeApiKeyModal();
-      showToast(val ? "Gemini API Key berhasil disimpan." : "API Key kustom dihapus (kembali ke default).", "success");
+
+      updateApiKeyButtonUI();
+
+      if (!val) {
+        statusBox.className = "text-xs p-2.5 rounded-xl mb-3 font-medium bg-slate-100 text-slate-700";
+        statusBox.textContent = "API Key kustom dihapus. Jika di Vercel, Anda perlu memasukkan API Key agar AI berfungsi.";
+        statusBox.classList.remove("hidden");
+        renderApp();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Mengetes koneksi...";
+      statusBox.className = "text-xs p-2.5 rounded-xl mb-3 font-medium bg-indigo-50 text-indigo-700";
+      statusBox.textContent = "Sedang menghubungi server Gemini AI...";
+      statusBox.classList.remove("hidden");
+
+      try {
+        await callGeminiAPI({ prompt: "Balas singkat: OK" });
+        statusBox.className = "text-xs p-2.5 rounded-xl mb-3 font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
+        statusBox.textContent = "✓ Berhasil terhubung ke Gemini AI! Anda siap generate soal dinamis.";
+        showToast("Gemini API Key valid & aktif!", "success");
+        renderApp();
+        setTimeout(() => closeApiKeyModal(), 1000);
+      } catch (err) {
+        statusBox.className = "text-xs p-2.5 rounded-xl mb-3 font-medium bg-rose-50 text-rose-700 border border-rose-200";
+        statusBox.textContent = `Gagal terhubung (${err.message}). Pastikan API Key disalin lengkap tanpa spasi dan aktif di Google AI Studio.`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan & Tes Koneksi";
+      }
     }
 
     /**
@@ -207,6 +288,13 @@
      */
     async function callGeminiAPI({ prompt, systemInstruction = "", responseSchema = null }) {
       const activeKey = getActiveApiKey();
+      const isExternalHost = !window.location.hostname.includes("googleusercontent") && !window.location.hostname.includes("webcontainer");
+      if (!activeKey && isExternalHost) {
+        const err = new Error("API_KEY_MISSING");
+        err.noRetry = true;
+        throw err;
+      }
+
       const payload = {
         contents: [{ parts: [{ text: prompt }] }],
       };
@@ -226,7 +314,7 @@
 
       for (const modelName of GEMINI_MODELS) {
         const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(activeKey)}`;
-        const maxRetries = 3;
+        const maxRetries = 2;
         let delay = 1000;
 
         for (let attempt = 0; attempt <= maxRetries; attempt++) {
@@ -239,13 +327,19 @@
 
             if (!response.ok) {
               const status = response.status;
+              let detail = `HTTP ${status}`;
+              try {
+                const errJson = await response.json();
+                if (errJson?.error?.message) detail = errJson.error.message;
+              } catch (_) {}
+
               // Retry hanya untuk rate limit (429) atau server error (5xx)
               if ((status === 429 || status >= 500) && attempt < maxRetries) {
                 await new Promise((r) => setTimeout(r, delay));
                 delay *= 2;
                 continue;
               }
-              const err = new Error(`HTTP ${status}`);
+              const err = new Error(detail);
               err.status = status;
               err.noRetry = true;
               throw err;
@@ -258,9 +352,9 @@
             return responseSchema ? JSON.parse(text) : text;
           } catch (err) {
             lastError = err;
-            // Jika 404 (model tidak ditemukan), langsung coba model fallback berikutnya
-            if (err.status === 404) break;
-            // Jika error 4xx lain (mis. 400/401/403), jangan retry berulang-ulang
+            // Jika 404 (model tidak ditemukan) atau 429 habis kuota pada model tertentu, coba model fallback berikutnya
+            if (err.status === 404 || err.status === 429) break;
+            // Jika error 400/401/403 (API key salah/diblokir), langsung hentikan
             if (err.noRetry) throw err;
             if (attempt < maxRetries) {
               await new Promise((r) => setTimeout(r, delay));
@@ -785,9 +879,7 @@
       const startDate = new Date(2026, 11, 15); // 15 Desember 2026 (Selasa)
       const totalDays = 63; // 15 Des 2026 s/d 15 Feb 2027 (9 Minggu)
 
-      // Pola kurikulum 4 Fase yang realistis, anti-burnout, prioritas TKP + Revisi TIU 2026
       const weeklyTemplates = [
-        // Minggu 1 (Hari 1-7): Fase 1 - Pondasi & Materi Revisi 2026
         [
           { subtes: "TKP", topic: "Adaptasi Perkembangan TIK (AI, SPBE & Siber)", materialTarget: "Kuasai konsep SPBE, keamanan data, etika AI & trik T-A-B", simTarget: "Latihan 15 soal TKP Adaptasi TIK (AI Generator)", evalTarget: "Catat di Error Log mengapa opsi poin 4 kalah dari poin 5", duration: "60 mnt", quickTopic: "Adaptasi terhadap Perkembangan TIK" },
           { subtes: "TIU", topic: "Penalaran Induktif (Materi Baru 2026)", materialTarget: "Pahami bedanya deduktif vs induktif & trik coret kata mutlak", simTarget: "Kerjakan 15 soal Penalaran Induktif (target benar ≥ 12)", evalTarget: "Analisis kesalahan out-of-scope & kesimpulan terlalu ekstrem", duration: "75 mnt", quickTopic: "Penalaran Induktif" },
@@ -797,30 +889,27 @@
           { subtes: "SIMULASI", topic: "Tryout Diagnostik Awal (Baseline Skor)", materialTarget: "Pemanasan rumus cepat 10 menit sebelum mulai", simTarget: "Simulasi CAT Campuran SKD (Mode Timer Ketat)", evalTarget: "Hitung skor awal TWK, TIU, TKP untuk patokan kenaikan", duration: "90 mnt", quickTopic: "Simulasi Campuran" },
           { subtes: "EVALUASI", topic: "Evaluasi Total Minggu 1 & Error Log", materialTarget: "Review ulang 3 materi revisi 2026 (TIK, Induktif, Matriks)", simTarget: "Kerjakan ulang 10 soal yang salah di Tryout Sabtu", evalTarget: "Update Error Log & tentukan 1 topik terlemah untuk Minggu 2", duration: "60 mnt", quickTopic: "Adaptasi terhadap Perkembangan TIK" }
         ],
-        // Minggu 2 (Hari 8-14): Fase 1 - Lanjutan Pondasi & Revisi Kuantitatif
         [
           { subtes: "TKP", topic: "Jejaring Kerja & Anti Lone-Wolf", materialTarget: "Pelajari strategi kolaborasi lintas unit & mediasi konflik", simTarget: "Latihan 20 soal TKP Jejaring Kerja (AI Generator)", evalTarget: "Bandingkan opsi pasif vs kolaboratif aktif (poin 4 vs 5)", duration: "60 mnt", quickTopic: "Jejaring Kerja" },
           { subtes: "TIU", topic: "Perbandingan Kuantitatif 2–3 Data (Revisi 2026)", materialTarget: "Kuasai pecahan istimewa, uji angka negatif & perbandingan X, Y, Z", simTarget: "Latihan 15 soal Perbandingan Kuantitatif 3 variabel", evalTarget: "Cek jebakan akar kuadrat dan variabel tak terdefinisi", duration: "75 mnt", quickTopic: "Perbandingan Kuantitatif (2-3 Data)" },
           { subtes: "TKP", topic: "Profesionalisme & Skala Prioritas", materialTarget: "Pahami batasan urusan dinas vs pribadi & delegasi terukur", simTarget: "Latihan 20 soal TKP Profesionalisme", evalTarget: "Catat kata kunci tindakan proaktif di Error Log", duration: "60 mnt", quickTopic: "Profesionalisme" },
-          { subtes: "TIU", topic: "Silogisme & Penalaran Analitis", materialTarget: "Kuasai Modus Ponens, Tollens, Kontraposisi & sketsa posisi duduk", simTarget: "Latihan 15 soal Silogisme + Analitis (maks 1 mnt/soal)", evalTarget: "Review logika ekuivalensi yang masih sering keliru", duration: "75 mnt", quickTopic: "Silogisme & Penalaran Analitis" },
+          { subtes: "TIU", topic: "Silogisme & Penalaran Analitis", materialTarget: "Kuasai Modus Ponens, Tollens, Kontraposisi & sketsa posisi duduk", simTarget: "Latihan 15 soal Silogisme + Analitis (maks 1 mnt/soal)", evalTarget: "Review logika ekuivalensi yang masih sering keliru", duration: "75 mnt", quickTopic: "Silogisme (Penalaran Deduktif)" },
           { subtes: "TWK", topic: "Empat Konsensus Kebangsaan (Revisi 2026)", materialTarget: "Bedah beda Sila 2 vs Sila 5 + Pasal kunci UUD 1945 (27–34)", simTarget: "Latihan 15 soal studi kasus Empat Konsensus + 10 TKP", evalTarget: "Buat mindmap singkat wewenang lembaga negara", duration: "60 mnt", quickTopic: "Empat Konsensus Kebangsaan" },
           { subtes: "SIMULASI", topic: "Tryout CAT Evaluasi Fase 1", materialTarget: "Baca ulang catatan Error Log Minggu 1", simTarget: "Simulasi CAT SKD Campuran (Target TKP naik +15 poin)", evalTarget: "Bandingkan hasil dengan Tryout Diagnostik Minggu 1", duration: "100 mnt", quickTopic: "Simulasi Campuran" },
-          { subtes: "EVALUASI", topic: "Bedah Tuntas Fase 1 & Istirahat Aktif", materialTarget: "Review materi esensial 90% yang belum hijau", simTarget: "Kerjakan ulang 10 soal tersulit Minggu 2", evalTarget: "Pastikan seluruh materi revisi 2026 sudah dipahami konsepnya", duration: "60 mnt", quickTopic: "Penalaran Induktif" }
+          { subtes: "EVALUASI", topic: "Bedah Tuntas Fase 1 & Istirahat Aktif", materialTarget: "Review materi esensial yang belum dikuasai", simTarget: "Kerjakan ulang 10 soal tersulit Minggu 2", evalTarget: "Pastikan seluruh materi revisi 2026 sudah dipahami konsepnya", duration: "60 mnt", quickTopic: "Penalaran Induktif" }
         ]
       ];
 
-      // Template Fase 2 (Minggu 3-5): Drilling Poin 4 vs 5 & Kecepatan Numerik
       const fase2Cycle = [
         { subtes: "TKP", topic: "Drilling TKP: Sosial Budaya & Anti-Radikalisme", materialTarget: "Trik Toleransi Aktif & Zero Tolerance terhadap radikalisme", simTarget: "25 soal TKP campuran Sosbud & Anti-Radikalisme", evalTarget: "Target minimal 20 soal bernilai 5 (Error Log wajib diisi)", duration: "60 mnt", quickTopic: "Anti-Radikalisme" },
-        { subtes: "TIU", topic: "Drilling Numerik: Berhitung Cepat & Deret", materialTarget: "Trik cek digit ekor, aljabar a²-b² & deret 2 larik", simTarget: "20 soal Berhitung Cepat & Deret dalam 15 menit", evalTarget: "Catat jenis deret bertingkat yang memakan waktu lama", duration: "75 mnt", quickTopic: "Berhitung Cepat, Deret & Soal Cerita" },
+        { subtes: "TIU", topic: "Drilling Numerik: Berhitung Cepat & Deret", materialTarget: "Trik cek digit ekor, aljabar a²-b² & deret 2 larik", simTarget: "20 soal Berhitung Cepat & Deret dalam 15 menit", evalTarget: "Catat jenis deret bertingkat yang memakan waktu lama", duration: "75 mnt", quickTopic: "Berhitung Cepat (Pecahan, Persen & Aljabar)" },
         { subtes: "TKP", topic: "Drilling Poin 4 vs 5: Adaptasi TIK & Pelayanan", materialTarget: "Fokus membedakan 'solusi tuntas + proaktif' vs 'sekadar baik'", simTarget: "25 soal TKP HOTS panjang (latihan skimming kalimat akhir)", evalTarget: "Analisis mengapa Anda masih tergoda memilih opsi poin 4", duration: "60 mnt", quickTopic: "Adaptasi terhadap Perkembangan TIK" },
-        { subtes: "TIU", topic: "Drilling Revisi: Induktif + Matriks + Kuantitatif 3 Data", materialTarget: "Gabungkan kecepatan 3 materi revisi TIU 2026", simTarget: "20 soal gabungan 3 materi revisi (timer 20 menit)", evalTarget: "Target akurasi minimal 80% di materi revisi", duration: "75 mnt", quickTopic: "Penalaran Matriks" },
+        { subtes: "TIU", topic: "Drilling Revisi: Induktif + Matriks + Kuantitatif 3 Data", materialTarget: "Gabungkan kecepatan 3 materi revisi TIU 2026", simTarget: "20 soal gabungan 3 materi revisi (timer 20 menit)", evalTarget: "Target akurasi minimal 80% di materi revisi", duration: "75 mnt", quickTopic: "Penalaran Matriks (Figural 3x3)" },
         { subtes: "TWK", topic: "Studi Kasus Integritas, Nasionalisme & Bela Negara", materialTarget: "Hafal 9 nilai integritas KPK & ancaman non-militer (siber)", simTarget: "20 soal TWK HOTS + 10 soal TKP Profesionalisme", evalTarget: "Pastikan tidak tertukar antara Nasionalisme vs Bela Negara", duration: "60 mnt", quickTopic: "Integritas & Anti-Korupsi" },
         { subtes: "SIMULASI", topic: "Tryout CAT Intensif Fase 2", materialTarget: "Terapkan manajemen waktu: TWK 20m → TIU 35m → TKP 45m", simTarget: "Simulasi CAT Penuh / Paket Fokus TKP & TIU", evalTarget: "Target Fase 2: TKP ≥ 180, TIU ≥ 100, TWK ≥ 85", duration: "100 mnt", quickTopic: "Simulasi Campuran" },
         { subtes: "EVALUASI", topic: "Bedah Kesalahan & Upgrade Strategi", materialTarget: "Review semua catatan Error Log minggu ini", simTarget: "Drilling 10 soal pada subtes dengan nilai terendah", evalTarget: "Tulis 3 perbaikan konkret untuk minggu depan", duration: "75 mnt", quickTopic: "Perbandingan Kuantitatif (2-3 Data)" }
       ];
 
-      // Template Fase 3 (Minggu 6-7): Kecepatan CAT & Simulasi Intensif
       const fase3Cycle = [
         { subtes: "TKP", topic: "Speed Test TKP 6 Tema Lengkap", materialTarget: "Skimming super cepat: baca kalimat terakhir → eliminasi ekstrem", simTarget: "30 soal TKP dalam 25 menit (target rata-rata skor ≥ 4.3)", evalTarget: "Tandai soal yang memakan waktu > 50 detik", duration: "60 mnt", quickTopic: "Pelayanan Publik" },
         { subtes: "TIU", topic: "Speed Test TIU Full Mix (Verbal, Numerik, Figural)", materialTarget: "Strategi skip-and-return untuk soal cerita panjang", simTarget: "25 soal TIU campuran dalam 25 menit", evalTarget: "Pastikan soal mudah (deret, induktif) akurasi 100%", duration: "75 mnt", quickTopic: "Penalaran Induktif" },
@@ -831,11 +920,10 @@
         { subtes: "EVALUASI", topic: "Audit Error Log & Pemulihan Mental", materialTarget: "Baca catatan pola jebakan yang paling sering muncul", simTarget: "Kerjakan ulang soal salah tanpa melihat kunci", evalTarget: "Jaga pola tidur & kurangi beban belajar malam", duration: "60 mnt", quickTopic: "Anti-Radikalisme" }
       ];
 
-      // Template Fase 4 (Minggu 8-9): Tapering, Review & Persiapan Hari-H
       const fase4Cycle = [
         { subtes: "TKP", topic: "Tapering TKP: Refresh Mindset ASN Ideal", materialTarget: "Baca ulang 6 kata kunci utama & Trik Poin 5", simTarget: "15 soal TKP santai (jaga insting tetap tajam)", evalTarget: "Pastikan mental tenang saat membaca narasi panjang", duration: "45 mnt", quickTopic: "Adaptasi terhadap Perkembangan TIK" },
-        { subtes: "TIU", topic: "Tapering TIU: Review Rumus Cepat & Pola Matriks", materialTarget: "Hafalkan ulang pecahan istimewa, JKW, silogisme & P-C-E", simTarget: "15 soal TIU campuran fokus akurasi (bukan kebut)", evalTarget: "Jangan tambah rumus baru, mantapkan yang sudah dikuasai", duration: "45 mnt", quickTopic: "Penalaran Matriks" },
-        { subtes: "TWK", topic: "Tapering TWK: Konsensus, Integritas & EYD V", materialTarget: "Review cepat 9 nilai KPK, Sila 1–5 & kata baku populer", simTarget: "15 soal TWK cepat untuk pemanasan literasi", evalTarget: "Tutup celah keraguan pada soal penalaran teks", duration: "45 mnt", quickTopic: "Bahasa Indonesia" },
+        { subtes: "TIU", topic: "Tapering TIU: Review Rumus Cepat & Pola Matriks", materialTarget: "Hafalkan ulang pecahan istimewa, JKW, silogisme & P-C-E", simTarget: "15 soal TIU campuran fokus akurasi (bukan kebut)", evalTarget: "Jangan tambah rumus baru, mantapkan yang sudah dikuasai", duration: "45 mnt", quickTopic: "Penalaran Matriks (Figural 3x3)" },
+        { subtes: "TWK", topic: "Tapering TWK: Konsensus, Integritas & EYD V", materialTarget: "Review cepat 9 nilai KPK, Sila 1–5 & kata baku populer", simTarget: "15 soal TWK cepat untuk pemanasan literasi", evalTarget: "Tutup celah keraguan pada soal penalaran teks", duration: "45 mnt", quickTopic: "Bahasa Indonesia (Evaluasi Teks & EYD V)" },
         { subtes: "SIMULASI", topic: "Final Dress Rehearsal CAT", materialTarget: "Uji coba ritme pengerjaan final (TWK → TIU → TKP)", simTarget: "1x Simulasi CAT Final dengan Gemini AI", evalTarget: "Rayakan progres sejak 15 Desember, bangun percaya diri", duration: "75 mnt", quickTopic: "Simulasi Campuran" },
         { subtes: "EVALUASI", topic: "Review Total Error Log (No Heavy Drilling)", materialTarget: "Baca seluruh Error Log pribadi dari Hari 1", simTarget: "5 soal pemanasan ringan TKP", evalTarget: "Siapkan kartu ujian, KTP asli, dan cek lokasi tes BKN", duration: "30 mnt", quickTopic: "Pelayanan Publik" },
         { subtes: "EVALUASI", topic: "Rest Day & Kesiapan Fisik/Dokumen", materialTarget: "Stop belajar berat! Istirahat cukup & jaga kesehatan", simTarget: "Cek ulang kelengkapan berkas & pakaian hitam putih", evalTarget: "Tidur awal minimal 7–8 jam sebelum ujian", duration: "20 mnt", quickTopic: "Simulasi Campuran" },
@@ -848,7 +936,7 @@
       for (let i = 0; i < totalDays; i++) {
         const currentDate = new Date(startDate);
         currentDate.setDate(startDate.getDate() + i);
-        const weekIndex = Math.floor(i / 7); // 0 to 8
+        const weekIndex = Math.floor(i / 7);
         const dayInWeek = i % 7;
 
         let phase, phaseName, tpl;
@@ -903,9 +991,9 @@
         }
       } catch (e) { /* fallback default */ }
       return {
-        checklist: {}, // { "day-1-mat": true, "day-1-sim": true, "day-1-eval": true }
-        tryoutHistory: [], // [{ date, mode, twk, tiu, tkp, total, maxTotal, passed, aiFeedback }]
-        masteredMaterials: {}, // { "tkp-tik": true, ... }
+        checklist: {},
+        tryoutHistory: [],
+        masteredMaterials: {},
         errorLogs: [
           {
             id: Date.now(),
@@ -926,23 +1014,20 @@
       updateGlobalProgressUI();
     }
 
-    // Active UI State
     let currentTab = "dashboard";
     let scheduleFilterPhase = "all";
     let materialSubtesTab = "TKP";
 
-    // Practice Tab State
     let practiceState = {
       subtes: "TKP",
       topik: "Adaptasi terhadap Perkembangan TIK",
       count: 3,
       questions: FALLBACK_QUESTIONS.filter(q => q.subtes === "TKP"),
-      userAnswers: {}, // { idx: "A" }
-      revealed: {}, // { idx: true }
+      userAnswers: {},
+      revealed: {},
       loading: false
     };
 
-    // CAT Simulation State
     let catState = {
       active: false,
       loading: false,
@@ -950,8 +1035,8 @@
       modeName: "",
       questions: [],
       currentIndex: 0,
-      answers: {}, // { idx: "A" }
-      doubt: {}, // { idx: true }
+      answers: {},
+      doubt: {},
       secondsLeft: 0,
       timerId: null,
       result: null,
@@ -972,13 +1057,13 @@
       };
       const el = document.createElement("div");
       el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center justify-between gap-3 fade-in ${colors[type] || colors.info}`;
-      el.innerHTML = `<span>${message}</span>`;
+      el.innerHTML = `<span>${escapeHTML(message)}</span>`;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = "0";
         el.style.transition = "opacity 0.3s";
         setTimeout(() => el.remove(), 300);
-      }, 3200);
+      }, 3800);
     }
 
     function openConfirmModal(title, message, onConfirm) {
@@ -1022,7 +1107,27 @@
       const mobBadge = document.getElementById("mobile-progress-badge");
       if (sideText) sideText.textContent = `${pct}%`;
       if (sideBar) sideBar.style.width = `${pct}%`;
-      if (mobBadge) mobBadge.textContent = `${pct}% Selesai`;
+      if (mobBadge) mobBadge.textContent = `${pct}%`;
+      updateApiKeyButtonUI();
+    }
+
+    function renderApiKeyWarningBanner() {
+      const isExternalHost = !window.location.hostname.includes("googleusercontent") && !window.location.hostname.includes("webcontainer");
+      if (hasConfiguredApiKey() || !isExternalHost) return "";
+      return `
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg leading-none mt-0.5">🔑</span>
+            <div>
+              <p class="text-xs sm:text-sm font-extrabold text-amber-900">Gemini API Key Belum Diatur</p>
+              <p class="text-xs text-amber-800 mt-0.5">Karena aplikasi dibuka di luar Canvas (Vercel), masukkan API Key gratis dari Google AI Studio agar fitur <strong>Generate Soal AI</strong> aktif.</p>
+            </div>
+          </div>
+          <button onclick="openApiKeyModal()" class="shrink-0 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition shadow-sm">
+            Atur API Key Sekarang
+          </button>
+        </div>
+      `;
     }
 
     const NAV_ITEMS = [
@@ -1081,7 +1186,7 @@
      *************************************************************************/
     function renderDashboard() {
       const { done, totalTasks, pct } = getScheduleProgress();
-      const todaySchedule = FULL_SCHEDULE[0]; // Mulai 15 Des 2026 sebagai fokus utama / hari ke-1 yang belum selesai
+      const todaySchedule = FULL_SCHEDULE[0];
       const nextUnfinished = FULL_SCHEDULE.find(d =>
         !appState.checklist[`d${d.dayNumber}-mat`] ||
         !appState.checklist[`d${d.dayNumber}-sim`] ||
@@ -1098,6 +1203,8 @@
 
       return `
         <div class="space-y-6 fade-in">
+          ${renderApiKeyWarningBanner()}
+
           <!-- Hero Banner -->
           <div class="rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
             <div class="relative z-10 max-w-2xl">
@@ -1165,7 +1272,7 @@
                 ⚡ Latihan Soal AI Topik Ini
               </button>
               <button onclick="switchTab('materials')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-200 transition">
-                📖 Buka Materi 90%
+                📖 Buka Materi 100%
               </button>
             </div>
           </div>
@@ -1375,7 +1482,6 @@
                   <p class="text-[11px] font-bold text-indigo-600 mb-2">Bobot Ujian: ${m.targetScore}</p>
                   <p class="text-sm text-slate-600 leading-relaxed mb-4">${m.summary}</p>
 
-                  <!-- Rincian Poin Materi Wajib Kuasai -->
                   ${m.detailPoints && m.detailPoints.length ? `
                     <div class="mb-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
                       <p class="text-xs font-extrabold text-slate-800 uppercase tracking-wider mb-2">📘 Rincian Poin Materi & Rumus Inti:</p>
@@ -1385,7 +1491,6 @@
                     </div>
                   ` : ""}
 
-                  <!-- Prediksi Pola Soal BKN -->
                   ${m.prediksiPola ? `
                     <div class="mb-3 p-3.5 rounded-xl bg-violet-50/70 border border-violet-200/70">
                       <p class="text-xs font-extrabold text-violet-800 uppercase tracking-wider mb-1">🎯 Prediksi Pola Soal BKN 2026</p>
@@ -1393,13 +1498,11 @@
                     </div>
                   ` : ""}
 
-                  <!-- Trik Cepat Bimbel -->
                   <div class="p-4 rounded-xl bg-gradient-to-r from-indigo-50 to-emerald-50 border border-indigo-100 mb-3">
                     <p class="text-xs font-extrabold text-indigo-700 uppercase tracking-wider mb-1">⚡ Trik Cepat ala Bimbel</p>
                     <p class="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">${escapeHTML(m.fastTrick)}</p>
                   </div>
 
-                  <!-- Jebakan -->
                   <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/70 mb-4">
                     <p class="text-xs text-amber-900 leading-relaxed"><strong>⚠️ ${escapeHTML(m.exampleTrap.split(':')[0])}:</strong>${escapeHTML(m.exampleTrap.split(':').slice(1).join(':'))}</p>
                   </div>
@@ -1472,6 +1575,8 @@
       const topics = TOPIC_OPTIONS[practiceState.subtes] || [];
       return `
         <div class="space-y-6 fade-in">
+          ${renderApiKeyWarningBanner()}
+
           <div>
             <h2 class="text-2xl font-extrabold text-slate-900">Latihan Soal & Trik Cepat per Kisi-Kisi</h2>
             <p class="text-sm text-slate-600 mt-1">Pilih topik, lalu klik <strong>Generate Soal Baru via Gemini AI</strong> agar soal selalu berganti dan tidak monoton.</p>
@@ -1513,7 +1618,7 @@
             <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
               <div class="spinner mx-auto !w-10 !h-10"></div>
               <p class="font-bold text-slate-800">Gemini AI sedang meracik soal baru berstandar CPNS 2026...</p>
-              <p class="text-xs text-slate-500">Topik: ${practiceState.subtes} — ${practiceState.topik} (lengkap dengan trik cepat ala bimbel)</p>
+              <p class="text-xs text-slate-500">Topik: ${escapeHTML(practiceState.subtes)} — ${escapeHTML(practiceState.topik)} (lengkap dengan trik cepat ala bimbel)</p>
             </div>
           ` : `
             <div class="space-y-5">
@@ -1656,7 +1761,12 @@ Aturan Wajib:
           throw new Error("Format soal tidak valid.");
         }
       } catch (err) {
-        showToast("Gagal terhubung ke Gemini AI, menampilkan bank soal cadangan.", "warning");
+        if (err.message === "API_KEY_MISSING") {
+          showToast("Masukkan Gemini API Key dulu (klik tombol 🔑 API Key di kanan atas).", "warning");
+          openApiKeyModal();
+        } else {
+          showToast(`Gagal ke Gemini AI (${err.message}). Menampilkan soal cadangan.`, "warning");
+        }
         practiceState.questions = FALLBACK_QUESTIONS.filter(q => q.subtes === practiceState.subtes);
       } finally {
         practiceState.loading = false;
@@ -1681,7 +1791,7 @@ Aturan Wajib:
           <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-4 fade-in">
             <div class="spinner mx-auto !w-12 !h-12"></div>
             <h3 class="text-xl font-extrabold text-slate-900">Menyiapkan Ruang Ujian CAT AI...</h3>
-            <p class="text-sm text-slate-600 max-w-md mx-auto">Gemini AI sedang menyusun paket soal baru yang unik untuk <strong>${catState.modeName}</strong>. Bersiaplah fokus seperti ujian BKN asli!</p>
+            <p class="text-sm text-slate-600 max-w-md mx-auto">Gemini AI sedang menyusun paket soal baru yang unik untuk <strong>${escapeHTML(catState.modeName)}</strong>. Bersiaplah fokus seperti ujian BKN asli!</p>
           </div>
         `;
       }
@@ -1694,9 +1804,10 @@ Aturan Wajib:
         return renderCATResult();
       }
 
-      // Menu Pemilihan Paket CAT
       return `
         <div class="space-y-6 fade-in">
+          ${renderApiKeyWarningBanner()}
+
           <div>
             <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 mb-2">Simulasi Real-Time ala CAT BKN</span>
             <h2 class="text-2xl font-extrabold text-slate-900">Simulasi Ujian CAT & Evaluasi AI</h2>
@@ -1772,7 +1883,14 @@ Pastikan setiap soal berkualitas tinggi sesuai KepmenPANRB 674/2026, opsi A-E le
         if (!Array.isArray(qs) || qs.length === 0) throw new Error("Kosong");
         catState.questions = qs;
       } catch (err) {
-        showToast("Menggunakan paket simulasi cadangan karena koneksi AI sedang sibuk.", "warning");
+        if (err.message === "API_KEY_MISSING") {
+          catState.loading = false;
+          renderApp();
+          showToast("Masukkan Gemini API Key dulu agar simulasi AI berjalan!", "warning");
+          openApiKeyModal();
+          return;
+        }
+        showToast(`Menggunakan paket cadangan (${err.message}).`, "warning");
         catState.questions = [...FALLBACK_QUESTIONS];
       }
 
@@ -1814,7 +1932,7 @@ Pastikan setiap soal berkualitas tinggi sesuai KepmenPANRB 674/2026, opsi A-E le
           <!-- CAT Top Bar -->
           <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-md">
             <div>
-              <p class="text-xs text-indigo-300 font-semibold">${catState.modeName}</p>
+              <p class="text-xs text-indigo-300 font-semibold">${escapeHTML(catState.modeName)}</p>
               <h3 class="font-bold text-base">Soal ${catState.currentIndex + 1} dari ${total} <span class="text-xs font-normal text-slate-400">(${answeredCount} terjawab)</span></h3>
             </div>
             <div class="flex items-center gap-3">
@@ -1948,7 +2066,6 @@ Pastikan setiap soal berkualitas tinggi sesuai KepmenPANRB 674/2026, opsi A-E le
       const total = scores.TWK + scores.TIU + scores.TKP;
       const maxTotal = maxScores.TWK + maxScores.TIU + maxScores.TKP;
 
-      // Proporsi Passing Grade resmi: TWK 65/150 (43.3%), TIU 80/175 (45.7%), TKP 166/225 (73.8%)
       const passTWK = maxScores.TWK === 0 || (scores.TWK / maxScores.TWK) >= 0.433;
       const passTIU = maxScores.TIU === 0 || (scores.TIU / maxScores.TIU) >= 0.457;
       const passTKP = maxScores.TKP === 0 || (scores.TKP / maxScores.TKP) >= 0.738;
@@ -2241,7 +2358,6 @@ Berikan evaluasi singkat, tajam, dan memotivasi dalam 3 poin bullet (maksimal 12
       }
     }
 
-    // Boot application
     window.addEventListener("DOMContentLoaded", () => {
       renderApp();
     });
