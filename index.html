@@ -54,7 +54,85 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+<!-- OVERLAY LOGIN EMAIL PEMBELI -->
+<div id="authOverlay" class="fixed inset-0 z-[9999] bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-8 text-center">
+    <div class="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+      🔐
+    </div>
+    <h2 class="text-2xl font-extrabold text-slate-800 mb-1">Akses SKD Master 2026</h2>
+    <p class="text-sm text-slate-500 mb-6">Masukkan email yang Anda gunakan saat pembelian untuk membuka aplikasi.</p>
+    
+    <form id="loginForm" onsubmit="verifyBuyerEmail(event)" class="space-y-4 text-left">
+      <div>
+        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Email Terdaftar</label>
+        <input type="email" id="buyerEmailInput" required placeholder="contoh: nama@gmail.com"
+          class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-slate-800 text-sm">
+      </div>
+      
+      <div id="authErrorMsg" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 p-3 rounded-xl"></div>
+      
+      <button type="submit" id="authSubmitBtn"
+        class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2">
+        <span>Masuk Aplikasi</span>
+      </button>
+    </form>
+    
+    <p class="text-xs text-slate-400 mt-6">
+      Belum punya akses? <a href="http://lynk.id/fajarspt/wqxpyppe2nzn" target="_blank" class="text-indigo-600 font-semibold hover:underline">Beli Akses di Sini</a>
+    </p>
+  </div>
+</div>
 
+<script>
+  // GANTI URL DI BAWAH INI DENGAN WEB APP URL DARI GOOGLE APPS SCRIPT ANDA
+  const GAS_AUTH_URL = "https://script.google.com/macros/s/AKfycbwa0MRgHe_Pa71YBG4w1IJWKIA2FdIwF7fiK4N0d3LHp8E0R-rCp0wrAUEYbt_g5RY/exec";
+
+  // Cek apakah pembeli sudah pernah login di perangkat ini
+  function checkSavedLogin() {
+    const savedUser = localStorage.getItem("skd2026_auth_user");
+    if (savedUser) {
+      document.getElementById("authOverlay").classList.add("hidden");
+    }
+  }
+
+  async function verifyBuyerEmail(e) {
+    e.preventDefault();
+    const email = document.getElementById("buyerEmailInput").value.trim().toLowerCase();
+    const btn = document.getElementById("authSubmitBtn");
+    const errBox = document.getElementById("authErrorMsg");
+
+    errBox.classList.add("hidden");
+    btn.disabled = true;
+    btn.innerHTML = "<span>Memeriksa akses...</span>";
+
+    try {
+      const response = await fetch(`${GAS_AUTH_URL}?email=${encodeURIComponent(email)}`);
+      const result = await response.json();
+
+      if (result.allowed) {
+        localStorage.setItem("skd2026_auth_user", JSON.stringify({
+          email: result.email,
+          nama: result.nama,
+          loginAt: new Date().toISOString()
+        }));
+        document.getElementById("authOverlay").classList.add("hidden");
+      } else {
+        errBox.textContent = result.message || "Email tidak terdaftar.";
+        errBox.classList.remove("hidden");
+      }
+    } catch (error) {
+      errBox.textContent = "Gagal terhubung ke server verifikasi. Periksa koneksi internet Anda.";
+      errBox.classList.remove("hidden");
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = "<span>Masuk Aplikasi</span>";
+    }
+  }
+
+  // Jalankan pengecekan saat halaman dibuka
+  document.addEventListener("DOMContentLoaded", checkSavedLogin);
+</script>
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
